@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 
 import '../../app.dart';
+import '../../common_view/custom_button_rouned.dart';
 import '../../common_view/error_dialog.dart';
 
 @LazySingleton(as: BasePopupInfoMapper)
@@ -176,6 +177,48 @@ class AppPopupInfoMapper extends BasePopupInfoMapper {
           return AlertDialog(
             content: ErrorDialog(
                 title: title, content: message, onAddPressed: () {}),
+          );
+        },
+        recognitionDetailsModalBottmSheet: (RecognitionEntity recognitionEntity,
+            Func0<void>? onPositiveButtonPressed) {
+          return Container(
+            padding: const EdgeInsets.all(16.0),
+            child: SingleChildScrollView(
+              // Wrap the Column with SingleChildScrollView
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.network(
+                    '${UrlConstants.imageBaseUrl}${recognitionEntity.recognitionTypeIcon}',
+                    fit: BoxFit.contain,
+                    width: 64,
+                    height: 64,
+                  ),
+                  const SizedBox(height: 16),
+                  Center(
+                    child: Text(recognitionEntity.byIdName!,
+                        style: AppTextStyles.s14w400Scrim()),
+                  ),
+                  Center(
+                    child: Text(recognitionEntity.recognitiondDate!,
+                        style: AppTextStyles.s14w700Primary()),
+                  ),
+                  const SizedBox(height: 32),
+                  Text(S.current.more_settings_label,
+                      style: AppTextStyles.s16w700Scrim()),
+                  const SizedBox(height: 16),
+                  Text(recognitionEntity.message!,
+                      style: AppTextStyles.s16w700Scrim()),
+                  const SizedBox(height: 32),
+                  CustomButtonRouned(
+                    backgroundColor: Colors.black,
+                    title: S.current.getting_started,
+                    onPressed: () {},
+                  )
+                ],
+              ),
+            ),
           );
         });
   }

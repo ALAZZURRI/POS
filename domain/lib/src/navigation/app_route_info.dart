@@ -17,7 +17,7 @@ class AppRouteInfo with _$AppRouteInfo {
   const factory AppRouteInfo.mainProfile() = _MainProfile;
   const factory AppRouteInfo.hub() = _Hub;
   const factory AppRouteInfo.myActivity() = _MyActivity;
-  const factory AppRouteInfo.myAwards() = _MyAwards;
+  const factory AppRouteInfo.myRecognitions(String userId) = _myRecognitions;
   const factory AppRouteInfo.myCareer() = _MyCareer;
   const factory AppRouteInfo.myRequests() = _MyRequests;
   const factory AppRouteInfo.communityDetails(CommunityEntity communityEntity) =

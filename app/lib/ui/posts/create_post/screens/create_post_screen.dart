@@ -22,9 +22,7 @@ class _CreatePostScreenState
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.close),
-            onPressed: () {
-              bloc.add(const CreatePostButtonPressed());
-            },
+            onPressed: () {},
           ),
           actions: [
             IconButton(
@@ -36,7 +34,9 @@ class _CreatePostScreenState
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: FilledButton(
-                onPressed: () {},
+                onPressed: () {
+                  bloc.add(const CreatePostButtonPressed());
+                },
                 child: Text(S.current.add_post_label),
               ),
             ),

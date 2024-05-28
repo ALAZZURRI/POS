@@ -1,6 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:shared/shared.dart';
 
+import '../../domain.dart';
+
 part 'app_popup_info.freezed.dart';
 
 /// dialog, bottomsheet
@@ -25,7 +27,7 @@ class AppPopupInfo with _$AppPopupInfo {
     Func0<void>? onMembersPressed,
   }) = _CommunityActionsModalBottmSheet;
 
-    const factory AppPopupInfo.challengeActionsModalBottmSheet({
+  const factory AppPopupInfo.challengeActionsModalBottmSheet({
     Func0<void>? onEditChallengePressed,
     Func0<void>? onDeleteChallengePressed,
   }) = _ChallengeActionsModalBottmSheet;
@@ -52,4 +54,9 @@ class AppPopupInfo with _$AppPopupInfo {
     @Default('') String message,
     Func0<void>? onPressed,
   }) = _ErrorDialog;
+
+  const factory AppPopupInfo.recognitionDetailsModalBottmSheet({
+    required RecognitionEntity recognitionEntity,
+    Func0<void>? onPositiveButtonPressed,
+  }) = _RecognitionDetailsModalBottmSheet;
 }

@@ -4,20 +4,19 @@ part 'remote_recognitions_model.freezed.dart';
 part 'remote_recognitions_model.g.dart';
 
 @freezed
-class RemoteRecognitionsModel with _$RemoteRecognitionsModel {
-  const RemoteRecognitionsModel._();
+class RemoteRecognitionModel with _$RemoteRecognitionModel {
+  const RemoteRecognitionModel._();
 
-  const factory RemoteRecognitionsModel({
+  const factory RemoteRecognitionModel({
     @JsonKey(name: 'id') String? id,
     @JsonKey(name: 'recognitionTypeName') String? recognitionTypeName,
     @JsonKey(name: 'recognitionTypeIcon') String? recognitionTypeIcon,
-    @JsonKey(name: 'username') String? username,
+    @JsonKey(name: 'byIdName') String? byIdName,
     @JsonKey(name: 'message') String? message,
     @JsonKey(name: 'recognitiondDate') String? recognitiondDate,
     @JsonKey(name: 'amount') int? amount,
-    @JsonKey(name: 'byIdName') int? byIdName,
-  }) = _RemoteRecognitionsModel;
+  }) = _RemoteRecognitionModel;
 
-  factory RemoteRecognitionsModel.fromJson(Map<String, dynamic> json) =>
-      _$RemoteRecognitionsModelFromJson(json);
+  factory RemoteRecognitionModel.fromJson(Map<String, dynamic> json) =>
+      _$RemoteRecognitionModelFromJson(json);
 }

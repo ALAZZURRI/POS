@@ -8,9 +8,9 @@ class RemoteRecognitionTypeModel with _$RemoteRecognitionTypeModel {
   const RemoteRecognitionTypeModel._();
 
   const factory RemoteRecognitionTypeModel({
-    @JsonKey(name: 'recognitionTypeId') String? id,
-    @JsonKey(name: 'title') String? Title,
-    @JsonKey(name: 'icon') String? Icon,
+    @JsonKey(name: 'recognitionTypeId') String? recognitionTypeId,
+    @JsonKey(name: 'title') String? title,
+    @JsonKey(name: 'icon') String? icon,
   }) = _RemoteRecognitionTypeModel;
 
   factory RemoteRecognitionTypeModel.fromJson(Map<String, dynamic> json) =>

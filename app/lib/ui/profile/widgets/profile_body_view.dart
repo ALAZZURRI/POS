@@ -56,6 +56,9 @@ class _ProfileBodyViewPageState extends State<ProfileBodyView>
                       BioBodView(bio: state.profile.bio),
                       const MyPostsScreen(),
                       const EventsBodyView(),
+                      MyRecognitionsBodyView(
+                        userId: state.profile.id,
+                      ),
                     ],
                   ),
                 ),

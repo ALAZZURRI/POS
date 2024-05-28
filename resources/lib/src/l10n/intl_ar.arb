@@ -209,7 +209,9 @@
   "edit": "Edit",
   "na":"N/A",
   "location_datetime":"Loction & Datetime",
-  "internet_currently_unavailable":"الإنترنت غير متوفر حاليًا"
+  "internet_currently_unavailable":"الإنترنت غير متوفر حاليًا",
+    "message":"الرسالة"
+
 
 
 

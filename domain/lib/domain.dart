@@ -67,6 +67,10 @@ export 'src/profile/entities/profile_entity.dart';
 export 'src/profile/repository/profile_repository.dart';
 export 'src/profile/useCases/edit_profile_use_case.dart';
 export 'src/profile/useCases/get_profile_by_id_use_case.dart';
-
 export 'src/profile/useCases/manage_user_interests_use_case.dart';
 export 'src/profile/useCases/manage_user_skills_use_case.dart';
+export 'src/recognitions/entities/recognition_entity.dart';
+export 'src/recognitions/entities/recognition_type_entity.dart';
+export 'src/recognitions/repository/recognition_repository.dart';
+export 'src/recognitions/useCases/get_my_recognitions_list_use_case.dart';
+export 'src/recognitions/useCases/get_recognitions_types_list_use_case.dart';

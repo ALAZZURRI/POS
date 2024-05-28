@@ -207,7 +207,8 @@
   "edit": "Edit",
   "na":"N/A",
   "location_datetime":"Loction & Datetime",
-  "internet_currently_unavailable":"Internet is currently unavailable"
+  "internet_currently_unavailable":"Internet is currently unavailable",
+      "message":"Message"
 
 
 }

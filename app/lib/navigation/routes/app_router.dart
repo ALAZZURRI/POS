@@ -63,7 +63,7 @@ class AppRouter extends $AppRouter {
         AutoRoute(page: SettingsRoute.page),
         AutoRoute(page: MyActivityRoute.page),
         AutoRoute(page: MyCareerRoute.page),
-        AutoRoute(page: MyAwardsRoute.page),
+        AutoRoute(page: MyRecognitionsRoute.page),
         AutoRoute(page: ChallengesRoute.page),
         AutoRoute(page: QuizzesRoute.page),
         AutoRoute(page: PollsRoute.page),

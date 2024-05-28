@@ -516,7 +516,7 @@ class AppApiService {
     );
   }
 
-  Future<DataListResponse<RemoteRecognitionsModel>?> myRecognitions({
+  Future<DataListResponse<RemoteRecognitionModel>?> getMyRecognitionsList({
     required int pageNumber,
     required int? pageSize,
     String? userId,
@@ -531,15 +531,12 @@ class AppApiService {
       },
       successResponseMapperType: SuccessResponseMapperType.dataJsonArray,
       decoder: (json) =>
-          RemoteRecognitionsModel.fromJson(json as Map<String, dynamic>),
+          RemoteRecognitionModel.fromJson(json as Map<String, dynamic>),
     );
   }
 
-  Future<DataListResponse<RemoteRecognitionTypeModel>?> getRecognitionTypes({
-    required int pageNumber,
-    required int? pageSize,
-    String? userId,
-  }) {
+  Future<DataListResponse<RemoteRecognitionTypeModel>?>
+      getRecognitionTypesList() {
     return _authAppServerApiClient.request(
       method: RestMethod.get,
       path: '/Recognitions/getRecognitionTypes',
@@ -553,7 +550,7 @@ class AppApiService {
     required String userId,
     required String message,
     required String recognitionTypeId,
-    required String amount,
+    String? amount,
   }) async {
     return _authAppServerApiClient.request(
         method: RestMethod.post,

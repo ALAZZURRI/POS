@@ -67,7 +67,7 @@ class MainProfileBodyView extends BaseWidget {
           title: S.current.my_recognitions_label,
           icon: Icons.star,
           onPressed: () {
-            navigator.push(const AppRouteInfo.myAwards());
+            navigator.push(AppRouteInfo.myRecognitions(profile.id));
           },
         ),
         _buildDivider(),

@@ -4,197 +4,63 @@ import 'package:domain/domain.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../../data.dart';
-import '../../../repository/source/api/mapper/community_members._data_mapper.dart';
-import '../../../repository/source/api/mapper/requests_community_data_mapper.dart';
+import '../../../repository/source/api/mapper/recognition_data_mapper.dart';
+import '../../../repository/source/api/mapper/recognition_type_data_mapper.dart';
 
 @LazySingleton(as: RecognitionsRemoteDataSource)
 class RecognitionsRemoteDataSourceImpl implements RecognitionsRemoteDataSource {
-  RecognitionsRemoteDataSourceImpl(
-      this._appApiService,
-      this._RecognitionsDataMapper,
-      this._communityMembersDataMapper,
-      this._requestsCommunityMapper,
-      this._appPreferences);
+  RecognitionsRemoteDataSourceImpl(this._appApiService,
+      this._recognitionDataMapper, this._recognitionTypeDataMapper);
 
   final AppApiService _appApiService;
-  final AppPreferences _appPreferences;
 
-  final RecognitionsDataMapper _RecognitionsDataMapper;
-  final CommunityMembersDataMapper _communityMembersDataMapper;
-  final RequestsCommunityDataMapper _requestsCommunityMapper;
+  final RecognitionDataMapper _recognitionDataMapper;
+  final RecognitionTypeDataMapper _recognitionTypeDataMapper;
 
   @override
-  Future<PagedList<CommunityEntity>> getRecognitionsList(
-      {required int page,
-      required int? limit,
-      String? title,
-      String? userId}) async {
-    final response = await _appApiService.getRecognitionsList(
-        pageNumber: page, pageSize: limit);
-    return PagedList(
-        data: _RecognitionsDataMapper.mapToListEntity(response?.data));
-  }
-
-  @override
-  Future<PagedList<CommunityEntity>> getMyRecognitionsList(
-      {required int page,
-      required int? limit,
-      String? title,
-      String? userId}) async {
-    final response = await _appApiService.getRecognitionsList(
+  Future<PagedList<RecognitionEntity>> getMyRecognitionsList(
+      {required int page, required int? limit, String? userId}) async {
+    final response = await _appApiService.getMyRecognitionsList(
         pageNumber: page,
         pageSize: limit,
-        userId: await _appPreferences.userId);
+        userId: '19fe562c-ca7e-4fb5-b7c2-ddc3521e385f');
     return PagedList(
-        data: _RecognitionsDataMapper.mapToListEntity(response?.data));
+        data: _recognitionDataMapper.mapToListEntity(response?.data));
   }
 
   @override
-  Future<PagedList<CommunityMembersEntity>> getCommunityMembers(
-      {required int page,
-      required int? limit,
-      required String communityId}) async {
-    final response = await _appApiService.getCommunityMembers(
-        pageNumber: page, pageSize: limit, communityId: communityId);
-    return PagedList(
-        data: _communityMembersDataMapper.mapToListEntity(response?.data));
+  Future<List<RecognitionTypeEntity>> getRecognitionTypesList() async {
+    final response = await _appApiService.getRecognitionTypesList();
+    return _recognitionTypeDataMapper.mapToListEntity(response?.data);
   }
 
   @override
-  Future<PagedList<RequestsCommunityEntity>> getMyRequestsCommunity(
-      {required int page, required int? limit, required String userId}) async {
-    final response = await _appApiService.getMyRequestsCommunity(
-        pageNumber: page, pageSize: limit, userId: userId);
-    return PagedList(
-        data: _requestsCommunityMapper.mapToListEntity(response?.data));
-  }
-
-  @override
-  Future<PagedList<RequestsCommunityEntity>> getOwnerRequestsCommunity(
-      {required int page, required int? limit, required String userId}) async {
-    final response = await _appApiService.getOwnerRequestsCommunity(
-        pageNumber: page, pageSize: limit, userId: userId);
-    return PagedList(
-        data: _requestsCommunityMapper.mapToListEntity(response?.data));
-  }
-
-  @override
-  FutureOr<Object?> cancelJoinRequest({required String requestId}) async {
-    final result = await _appApiService.cancelJoinRequest(requestId: requestId);
-    return result?.data;
-  }
-
-  @override
-  FutureOr<Object?> changeCommunitystatus({
-    required String id,
-    required int state,
-  }) async {
-    final result =
-        await _appApiService.changeCommunitystatus(id: id, state: state);
-    return result?.data;
-  }
-
-  @override
-  FutureOr<Object?> leaveFromCommunity(
-      {required String communityId, required String userId}) async {
-    final result = await _appApiService.leaveFromCommunity(
-        communityId: communityId, userId: await _appPreferences.userId);
-    return result?.data;
-  }
-
-  @override
-  FutureOr<Object?> reviewRequest(
-      {required String requestId, required int requestStatus}) async {
-    final result = await _appApiService.reviewRequest(
-        requestId: requestId, requestStatus: requestStatus);
-    return result?.data;
-  }
-
-  @override
-  FutureOr<Object?> sendJoinRequestCommunity(
-      {required String communityId}) async {
-    final result =
-        await _appApiService.sendJoinRequestCommunity(communityId: communityId);
-    return result?.data;
-  }
-
-  @override
-  FutureOr<Object?> createCommunity(
-      {required String title,
-      required String about,
-      required Object coverImage}) async {
-    final result = await _appApiService.createCommunity(
-        title: title, about: about, image: coverImage);
-    return result?.data;
-  }
-
-  @override
-  FutureOr<Object?> editCommunity(
-      {required String id,
-      required String title,
-      required String about,
-      required Object image}) async {
-    final result = await _appApiService.editCommunity(
-        id: id, title: title, about: about, image: image);
+  FutureOr<Object?> addRecognition(
+      {required String userId,
+      required String message,
+      required String recognitionTypeId,
+      String? amount}) async {
+    final result = await _appApiService.addRecognition(
+        userId: userId,
+        message: message,
+        recognitionTypeId: recognitionTypeId,
+        amount: amount);
     return result?.data;
   }
 }
 
 abstract class RecognitionsRemoteDataSource {
-  Future<PagedList<CommunityEntity>> getRecognitionsList({
+  Future<PagedList<RecognitionEntity>> getMyRecognitionsList({
     required int page,
     required int? limit,
-    String? title,
     String? userId,
   });
 
-  Future<PagedList<CommunityEntity>> getMyRecognitionsList({
-    required int page,
-    required int? limit,
-    String? title,
-    String? userId,
-  });
+  Future<List<RecognitionTypeEntity>> getRecognitionTypesList();
 
-  Future<PagedList<CommunityMembersEntity>> getCommunityMembers(
-      {required int page, required int? limit, required String communityId});
-
-  Future<PagedList<RequestsCommunityEntity>> getOwnerRequestsCommunity(
-      {required int page, required int? limit, required String userId});
-
-  Future<PagedList<RequestsCommunityEntity>> getMyRequestsCommunity(
-      {required int page, required int? limit, required String userId});
-
-  FutureOr<Object?> createCommunity(
-      {required String title,
-      required String about,
-      required Object coverImage});
-
-  FutureOr<Object?> editCommunity(
-      {required String id,
-      required String title,
-      required String about,
-      required Object image});
-
-  FutureOr<Object?> sendJoinRequestCommunity({
-    required String communityId,
-  });
-
-  FutureOr<Object?> leaveFromCommunity({
-    required String communityId,
-    required String userId,
-  });
-
-  FutureOr<Object?> reviewRequest({
-    required String requestId,
-    required int requestStatus,
-  });
-
-  FutureOr<Object?> cancelJoinRequest({
-    required String requestId,
-  });
-
-  FutureOr<Object?> changeCommunitystatus({
-    required String id,
-    required int state,
-  });
+  FutureOr<Object?> addRecognition(
+      {required String userId,
+      required String message,
+      required String recognitionTypeId,
+      String? amount});
 }
