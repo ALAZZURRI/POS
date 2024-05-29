@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../domain.dart';
+
 part 'event_entity.freezed.dart';
 
 @freezed
@@ -15,6 +17,9 @@ class EventEntity with _$EventEntity {
     @Default(EventEntity.defaultUserName) String userName,
     @Default(EventEntity.defaultUserId) String userId,
     @Default(EventEntity.defaultCoverImageName) String coverImageName,
+    @Default(EventEntity.defaultisEnroledEvent) bool isEnroledEvent,
+    @Default(EventEntity.defaultEventAttendees)
+    List<EventAttendeesEntity> eventAttendees,
   }) = _EventEntity;
 
   static const defaultId = '';
@@ -27,4 +32,6 @@ class EventEntity with _$EventEntity {
   static const defaultUserName = '';
   static const defaultUserId = '';
   static const defaultCoverImageName = '';
+  static const defaultisEnroledEvent = false;
+  static const List<EventAttendeesEntity> defaultEventAttendees = [];
 }

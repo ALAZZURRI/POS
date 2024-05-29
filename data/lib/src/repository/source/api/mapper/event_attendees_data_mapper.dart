@@ -17,6 +17,7 @@ class EventAttendeesDataMapper
       eventId: data?.eventId ?? EventAttendeesEntity.defaultEventId,
       userId: data?.userId ?? EventAttendeesEntity.defaultUserId,
       userName: data?.userName ?? EventAttendeesEntity.defaultUserName,
+      userImage: data?.userImage ?? EventAttendeesEntity.defaultUserImage,
     );
   }
 }

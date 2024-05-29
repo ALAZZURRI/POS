@@ -116,12 +116,13 @@ class ItemEventView extends BaseWidget {
   }
 
   Widget _buildEnrollButton(BuildContext context) {
+    final bool isEnrolled = eventEntity.isEnroledEvent; // Store for readability
     return FilledButton(
       onPressed: () {
         onEnrollCallback(eventEntity);
       },
       child: Text(
-        S.current.enroll_button_label,
+        isEnrolled ? S.current.join_label : S.current.enroll_button_label,
         style: AppTextStyles.s14w400Secondary(),
       ),
     );

@@ -126,8 +126,8 @@ class ItemEventHomeView extends BaseWidget {
       child: AvatarStack(
         height: Dimens.d48.responsive(),
         avatars: [
-          for (var n = 0; n < 30; n++)
-            NetworkImage('https://i.pravatar.cc/150?img=$n'),
+          for (var attendee in eventEntity.eventAttendees)
+            NetworkImage('${UrlConstants.imageBaseUrl}${attendee.userImage!}'),
         ],
       ),
     );
@@ -163,7 +163,11 @@ class ItemEventHomeView extends BaseWidget {
           useRootNavigator: false,
         );
       },
-      child: const Text('Enroll'),
+      child: Text(
+        eventEntity.isEnroledEvent
+            ? S.current.join_label
+            : S.current.enroll_button_label,
+      ),
     );
   }
 }

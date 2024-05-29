@@ -11,9 +11,10 @@ import '../../../repository/source/api/mapper/events_mapper.dart';
 @LazySingleton(as: EventsRemoteDataSource)
 class EventsRemoteDataSourceImpl implements EventsRemoteDataSource {
   EventsRemoteDataSourceImpl(this._appApiService, this._eventsDataMapper,
-      this._eventAttendeesDataMapper);
+      this._appPreferences, this._eventAttendeesDataMapper);
 
   final AppApiService _appApiService;
+  final AppPreferences _appPreferences;
 
   final EventsDataMapper _eventsDataMapper;
   final EventAttendeesDataMapper _eventAttendeesDataMapper;
@@ -49,18 +50,15 @@ class EventsRemoteDataSourceImpl implements EventsRemoteDataSource {
   }
 
   @override
-  FutureOr<Object?> enrollEvent(
-      {required String eventId}) async {
-    final result =
-        await _appApiService.enrollEvent(eventId: eventId);
+  FutureOr<Object?> enrollEvent({required String eventId}) async {
+    final result = await _appApiService.enrollEvent(
+        eventId: eventId, userId: await _appPreferences.userId);
     return result?.data;
   }
 
   @override
-  FutureOr<Object?> leaveFromEvent(
-      {required String eventId}) async {
-    final result =
-        await _appApiService.enrollEvent(eventId: eventId);
+  FutureOr<Object?> leaveFromEvent({required String eventId}) async {
+    final result = await _appApiService.leaveFromEvent(eventId: eventId);
     return result?.data;
   }
 }
@@ -78,9 +76,7 @@ abstract class EventsRemoteDataSource {
   Future<PagedList<EventAttendeesEntity>> getEventAttendeesById(
       {required int page, required int? limit, required String eventId});
 
-  FutureOr<Object?> enrollEvent(
-      {required String eventId});
+  FutureOr<Object?> enrollEvent({required String eventId});
 
-  FutureOr<Object?> leaveFromEvent(
-      {required String eventId});
+  FutureOr<Object?> leaveFromEvent({required String eventId});
 }

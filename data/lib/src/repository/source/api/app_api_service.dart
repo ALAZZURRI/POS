@@ -244,12 +244,14 @@ class AppApiService {
     );
   }
 
-  Future<DataResponse<Object>?> enrollEvent({required String eventId}) async {
+  Future<DataResponse<Object>?> enrollEvent(
+      {required String eventId, required String userId}) async {
     return _authAppServerApiClient.request(
       method: RestMethod.post,
       path: '/Event/enrollEvent',
       body: {
         'eventId': eventId,
+        'userId': userId,
       },
     );
   }
@@ -258,9 +260,9 @@ class AppApiService {
       {required String eventId}) async {
     return _authAppServerApiClient.request(
       method: RestMethod.post,
-      path: '/leaveFromEvent',
-      body: {
-        'eventId': eventId,
+      path: '/Event/leaveFromEvent',
+      queryParameters: {
+        'EventId': eventId,
       },
     );
   }

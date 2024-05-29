@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'remote_event_attendees_model.dart';
+
 part 'remote_event_model.freezed.dart';
 part 'remote_event_model.g.dart';
 
@@ -18,6 +20,9 @@ class RemoteEventModel with _$RemoteEventModel {
     @JsonKey(name: 'userName') String? userName,
     @JsonKey(name: 'userId') String? userId,
     @JsonKey(name: 'coverImageName') String? coverImageName,
+    @JsonKey(name: 'isEnroledEvent') bool? isEnroledEvent,
+    @JsonKey(name: 'eventAttendees')
+    List<RemoteEventAttendeesModel>? eventAttendees,
   }) = _RemoteEventModel;
 
   factory RemoteEventModel.fromJson(Map<String, dynamic> json) =>

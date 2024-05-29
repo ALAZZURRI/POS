@@ -104,7 +104,12 @@ class _EventsBodyViewState
               child: ItemEventView(
                 eventEntity: event,
                 onEnrollCallback: (event) {
-                  bloc.add(EnrollEventButtonPressed(eventId: event.eventId));
+                  if (event.isEnroledEvent) {
+                    bloc.add(
+                        LeaveFromEventButtonPressed(eventId: event.eventId));
+                  } else {
+                    bloc.add(EnrollEventButtonPressed(eventId: event.eventId));
+                  }
                 },
               ),
             ),

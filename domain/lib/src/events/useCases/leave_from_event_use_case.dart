@@ -17,7 +17,7 @@ class LeaveFromEventUseCase
   @protected
   @override
   Future<LeaveFromEventOutput> buildUseCase(LeaveFromEventInput input) async {
-    await _repository.enrollEvent(eventId: input.eventId);
+    await _repository.leaveFromEvent(eventId: input.eventId);
     return const LeaveFromEventOutput();
   }
 }
