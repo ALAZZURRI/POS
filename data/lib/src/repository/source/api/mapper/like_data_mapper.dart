@@ -14,6 +14,7 @@ class LikeDataMapper extends BaseDataMapper<RemoteLikeModel, LikeEntity> {
       postId: data?.postId ?? LikeEntity.defaultPostId,
       userId: data?.userId ?? LikeEntity.defaultUserId,
       userName: data?.userName ?? LikeEntity.defaultUserName,
+      userImage: data?.userName ?? LikeEntity.defaultUserImage,
     );
   }
 }

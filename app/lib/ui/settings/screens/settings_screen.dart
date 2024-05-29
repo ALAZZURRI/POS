@@ -5,27 +5,16 @@ import '../../../app.dart';
 import '../../../common_view/common_app_bar.dart';
 
 @RoutePage()
-class SettingsScreen extends StatefulWidget {
+class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   @override
-  State<StatefulWidget> createState() {
-    return _SettingsScreenState();
-  }
-}
-
-class _SettingsScreenState extends BasePageState<SettingsScreen, SettingsBloc> {
-  @override
-  Widget buildPage(BuildContext context) {
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppBar(
         text: S.current.settings_label,
       ),
-      body: SettingsBodyView(
-        onLogoutPressed: () {
-          bloc.add(const LogoutButtonPressed());
-        },
-      ),
+      body: const SettingsBodyView(),
     );
   }
 }

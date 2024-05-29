@@ -12,6 +12,7 @@ class CommentsState extends BaseBlocState with _$CommentsState {
     @Default(LoadMoreOutput<CommentEntity>(data: <CommentEntity>[]))
     LoadMoreOutput<CommentEntity> comments,
     @Default(false) bool isShimmerLoading,
-    AppException? loadCommentsException,
+    @Default('') String commentContent,
+    AppException? exception,
   }) = _CommentsState;
 }

@@ -78,10 +78,9 @@ class ItemCommunityView extends BaseWidget {
   Widget _buildAvatarStack() {
     return AvatarStack(
       height: Dimens.d42.responsive(),
-      width: Dimens.d148.responsive(),
       avatars: [
-        for (var n = 0; n < 20; n++)
-          NetworkImage('https://i.pravatar.cc/150?img=$n'),
+        for (var memeber in communityEntity.communityMembers)
+          NetworkImage('${UrlConstants.imageBaseUrl}${memeber.userImage!}'),
       ],
     );
   }

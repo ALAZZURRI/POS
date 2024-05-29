@@ -13,7 +13,6 @@ abstract class CommentsEvent extends BaseBlocEvent {
 @freezed
 class CommentsPageInitiated extends CommentsEvent with _$CommentsPageInitiated {
   const factory CommentsPageInitiated({
-    required Completer<void> completer,
     required String postId,
   }) = _CommentsPageInitiated;
 }
@@ -31,4 +30,21 @@ class CommentsLoadMore extends CommentsEvent with _$CommentsLoadMore {
   const factory CommentsLoadMore({
     required String postId,
   }) = _CommentsLoadMore;
+}
+
+@freezed
+class AddCommentButtonPressed extends CommentsEvent
+    with _$AddCommentButtonPressed {
+  const factory AddCommentButtonPressed({
+    required String postId,
+    required String userId,
+  }) = _AddCommentButtonPressed;
+}
+
+@freezed
+class CommentContentTextFieldChanged extends CommentsEvent
+    with _$CommentContentTextFieldChanged {
+  const factory CommentContentTextFieldChanged({
+    required String commentContent,
+  }) = _CommentContentTextFieldChanged;
 }

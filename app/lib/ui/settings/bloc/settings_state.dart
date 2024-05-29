@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:shared/shared.dart';
 
 import '../../../base/bloc/base_bloc_state.dart';
 
@@ -6,7 +7,8 @@ part 'settings_state.freezed.dart';
 
 @freezed
 class SettingsState extends BaseBlocState with _$SettingsState {
-  const factory SettingsState({
+  factory SettingsState({
     @Default(false) bool isNotificationEnabled,
+    AppException? exception,
   }) = _SettingsState;
 }

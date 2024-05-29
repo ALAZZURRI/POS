@@ -1,3 +1,5 @@
+import 'dart:async';
+
 abstract class AuthRepository {
   bool get isLoggedIn;
 
@@ -8,6 +10,11 @@ abstract class AuthRepository {
   Future<void> login({
     required String email,
     required String password,
+  });
+
+   FutureOr<Object?> changePassword({
+    required String currentPassword,
+    required String newPassword,
   });
 
   Future<void> sendOTP({required String email});

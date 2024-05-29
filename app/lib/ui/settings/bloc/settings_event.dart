@@ -9,10 +9,15 @@ abstract class SettingsEvent extends BaseBlocEvent {
 }
 
 @freezed
+class SettingsPageInitiated extends SettingsEvent with _$SettingsPageInitiated {
+  const factory SettingsPageInitiated() = _SettingsPageInitiated;
+}
+
+@freezed
 class NotificationSwitchChanged extends SettingsEvent
     with _$NotificationSwitchChanged {
   const factory NotificationSwitchChanged({
-    required String password,
+    required bool isEnabled,
   }) = _NotificationSwitchChanged;
 }
 

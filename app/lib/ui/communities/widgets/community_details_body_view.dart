@@ -1,40 +1,79 @@
 import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
 import '../../../app.dart';
-import '../../../common_view/base_widget.dart';
 import '../../../common_view/custom_section_child_view.dart';
 import '../../../common_view/custom_sliver_app_bar.dart';
 import '../../../common_view/custom_spacer.dart';
 import '../../../common_view/paged_view/common_paged_sliver_grid.dart';
 import '../../../common_view/paged_view/controller/common_paging_controller.dart';
 
-class CommunityDetailsBodyView extends BaseWidget {
-  CommunityDetailsBodyView(
-      {required this.communityEntity,
-      required this.bloc,
-      required this.pagingController,
-      super.key});
+class CommunityDetailsBodyView extends StatefulWidget {
+  const CommunityDetailsBodyView({required this.communityEntity, super.key});
 
   final CommunityEntity communityEntity;
-  final CommunityDetailsBloc bloc;
-  final CommonPagingController<CommunityMembersEntity> pagingController;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        color: AppColors.white,
-        child: CustomScrollView(
-          physics: const BouncingScrollPhysics(),
-          slivers: <Widget>[
-            _buildCommunityDetailsAppBar(communityEntity.title),
-            _buildCommunityDetailsContent(),
-            _buildMembersList(),
-            _buildJoinButton(),
-          ],
+  State<StatefulWidget> createState() {
+    return _CommunityDetailsBodyViewState();
+  }
+}
+
+class _CommunityDetailsBodyViewState
+    extends BasePageState<CommunityDetailsBodyView, CommunityDetailsBloc> {
+  late final _pagingController =
+      CommonPagingController<CommunityMembersEntity>()..disposeBy(disposeBag);
+
+  @override
+  void initState() {
+    super.initState();
+    bloc.add(CommunityDetailsPageInitiated(
+        communityId: widget.communityEntity.communityId));
+    _pagingController.listen(
+      onLoadMore: () => bloc.add(CommunityMembersLoadMore(
+          communityId: widget.communityEntity.communityId)),
+    );
+  }
+
+  @override
+  Widget buildPageListeners({required Widget child}) {
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<CommunityDetailsBloc, CommunityDetailsState>(
+          listenWhen: (previous, current) {
+            return previous.communityMembers != current.communityMembers;
+          },
+          listener: (context, state) {
+            _pagingController.appendLoadMoreOutput(state.communityMembers);
+          },
         ),
+        BlocListener<CommunityDetailsBloc, CommunityDetailsState>(
+          listenWhen: (previous, current) =>
+              previous.loadCommunityMembersException !=
+              current.loadCommunityMembersException,
+          listener: (context, state) {
+            _pagingController.error = state.loadCommunityMembersException;
+          },
+        ),
+      ],
+      child: child,
+    );
+  }
+
+  @override
+  Widget buildPage(BuildContext context) {
+    return Container(
+      color: AppColors.white,
+      child: CustomScrollView(
+        physics: const BouncingScrollPhysics(),
+        slivers: <Widget>[
+          _buildCommunityDetailsAppBar(widget.communityEntity.title),
+          _buildCommunityDetailsContent(),
+          _buildMembersList(),
+          _buildJoinButton(),
+        ],
       ),
     );
   }
@@ -43,16 +82,14 @@ class CommunityDetailsBodyView extends BaseWidget {
     return CustomSliverAppBar(
       mode: SliverAppBarMode.image,
       title: title,
-      actions: !communityEntity.isOwnerCommunity
+      actions: widget.communityEntity.isOwnerCommunity
           ? [
               IconButton(
                 icon: const Icon(Icons.more_vert),
                 onPressed: () {
                   navigator.showModalBottomSheet(
                     AppPopupInfo.communityActionsModalBottmSheet(
-                      onAddMemberPressed: Func0(() async {
-                        print('object');
-                      }),
+                      onAddMemberPressed: Func0(() async {}),
                       onEditCommunityPressed: Func0(() async {
                         await navigator
                             .push(const AppRouteInfo.editCommunity());
@@ -73,7 +110,7 @@ class CommunityDetailsBodyView extends BaseWidget {
             ]
           : [],
       coverImageUrl:
-          '${UrlConstants.imageBaseUrl}${communityEntity.coverImageUrl}',
+          '${UrlConstants.imageBaseUrl}${widget.communityEntity.coverImageUrl}',
     );
   }
 
@@ -88,7 +125,7 @@ class CommunityDetailsBodyView extends BaseWidget {
             _buildOwnerView(),
             _buildVerticalSpacer(Dimens.d16.responsive()),
             _buildAbout(
-              communityEntity.about,
+              widget.communityEntity.about,
             ),
             _buildVerticalSpacer(Dimens.d16.responsive()),
             _buildSectionTitle(S.current.members_label),
@@ -110,7 +147,7 @@ class CommunityDetailsBodyView extends BaseWidget {
 
   Widget _buildMembersList() {
     return CommonPagedSliverGrid<CommunityMembersEntity>(
-      pagingController: pagingController,
+      pagingController: _pagingController,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 4,
         crossAxisSpacing: 0,
@@ -133,15 +170,15 @@ class CommunityDetailsBodyView extends BaseWidget {
             minimumSize: Size.fromHeight(Dimens.d40.responsive()),
           ),
           onPressed: () {
-            if (communityEntity.isJoined) {
+            if (widget.communityEntity.isJoined) {
               bloc.add(JoinToCommunityButtonPressed(
-                  communityId: communityEntity.communityId));
+                  communityId: widget.communityEntity.communityId));
             } else {
               bloc.add(LeaveFromCommunityButtonPressed(
-                  communityId: communityEntity.communityId));
+                  communityId: widget.communityEntity.communityId));
             }
           },
-          child: Text(communityEntity.isJoined
+          child: Text(widget.communityEntity.isJoined
               ? S.current.join_label
               : S.current.leave_lable),
         ),
@@ -163,8 +200,9 @@ class CommunityDetailsBodyView extends BaseWidget {
 
   Widget _buildOwnerView() {
     return CommunityOwnerView(
-      ownerName: communityEntity.ownerName,
-      imageUrl: '${UrlConstants.imageBaseUrl}${communityEntity.ownerImage}',
+      ownerName: widget.communityEntity.ownerName,
+      imageUrl:
+          '${UrlConstants.imageBaseUrl}${widget.communityEntity.ownerImage}',
     );
   }
 }

@@ -8,7 +8,14 @@ import '../../../app.dart';
 
 @Injectable()
 class SettingsBloc extends BaseBloc<SettingsEvent, SettingsState> {
-  SettingsBloc(this._logoutUseCase) : super(const SettingsState()) {
+  SettingsBloc(this._logoutUseCase, this._getAppNotificationPreferenceUseCase,
+      this._updateAppNotificationPreferenceUseCase)
+      : super(SettingsState()) {
+    on<SettingsPageInitiated>(
+      _onSettingsPageInitiated,
+      transformer: distinct(),
+    );
+
     on<NotificationSwitchChanged>(
       _onNotificationSwitchChanged,
       transformer: distinct(),
@@ -21,12 +28,47 @@ class SettingsBloc extends BaseBloc<SettingsEvent, SettingsState> {
   }
 
   final LogoutUseCase _logoutUseCase;
+  final GetAppNotificationPreferenceUseCase
+      _getAppNotificationPreferenceUseCase;
 
-  void _onNotificationSwitchChanged(
-      NotificationSwitchChanged event, Emitter<SettingsState> emit) {
-    emit(state.copyWith(
-      isNotificationEnabled: false,
-    ));
+  final UpdateAppNotificationPreferenceUseCase
+      _updateAppNotificationPreferenceUseCase;
+
+  FutureOr<void> _onSettingsPageInitiated(
+      SettingsPageInitiated event, Emitter<SettingsState> emit) async {
+    await _getUserSettings(
+      emit: emit,
+    );
+  }
+
+  Future<void> _getUserSettings({
+    required Emitter<SettingsState> emit,
+    Future<void> Function()? doOnSubscribe,
+    Future<void> Function()? doOnSuccessOrError,
+  }) async {
+    return runBlocCatching(
+      action: () async {
+        emit(state.copyWith(exception: null));
+        final output = await _getAppNotificationPreferenceUseCase
+            .execute(const GetAppNotificationPreferenceInput());
+
+        emit(state.copyWith(isNotificationEnabled: output.isEnabled));
+      },
+      doOnError: (e) async {
+        emit(state.copyWith(exception: e, isNotificationEnabled: true));
+      },
+      doOnSubscribe: doOnSubscribe,
+      doOnSuccessOrError: doOnSuccessOrError,
+      handleLoading: false,
+      maxRetries: 3,
+    );
+  }
+
+  Future<void> _onNotificationSwitchChanged(
+      NotificationSwitchChanged event, Emitter<SettingsState> emit) async {
+    emit(state.copyWith(isNotificationEnabled: event.isEnabled));
+    await _updateAppNotificationPreferenceUseCase.execute(
+        UpdateAppNotificationPreferenceInput(isEnabled: event.isEnabled));
   }
 
   FutureOr<void> _onLogoutButtonPressed(

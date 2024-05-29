@@ -6,5 +6,12 @@ part 'change_password_state.freezed.dart';
 
 @freezed
 class ChangePasswordState extends BaseBlocState with _$ChangePasswordState {
-  const factory ChangePasswordState() = _ChangePasswordState;
+  const factory ChangePasswordState({
+    @Default('') String currentPassword,
+    @Default('') String password,
+    @Default('') String confirmPassword,
+    @Default(false) bool obscureText,
+    @Default('') String onPageError,
+    @Default(false) bool showLoginButtonLoading,
+  }) = _ChangePasswordState;
 }

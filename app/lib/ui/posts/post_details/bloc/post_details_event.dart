@@ -35,24 +35,8 @@ class PostDetailsLoadMore extends PostDetailsEvent with _$PostDetailsLoadMore {
 }
 
 @freezed
-class AddCommentButtonPressed extends PostDetailsEvent
-    with _$AddCommentButtonPressed {
-  const factory AddCommentButtonPressed(
-      {required String postId,
-      required String userId}) = _AddCommentButtonPressed;
-}
-
-@freezed
 class AddLikeButtonPressed extends PostDetailsEvent
     with _$AddLikeButtonPressed {
-  const factory AddLikeButtonPressed(
-      {required String postId}) = _AddLikeButtonPressed;
-}
-
-@freezed
-class CommentContentTextFieldChanged extends PostDetailsEvent
-    with _$CommentContentTextFieldChanged {
-  const factory CommentContentTextFieldChanged({
-    required String commentContent,
-  }) = _CommentContentTextFieldChanged;
+  const factory AddLikeButtonPressed({required String postId}) =
+      _AddLikeButtonPressed;
 }

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../app.dart';
 import '../../../../common_view/common_app_bar.dart';
@@ -17,7 +18,11 @@ class EventsScreen extends StatelessWidget {
             text: S.current.events_label,
             titleType: AppBarTitle.text,
             actions: [
-              IconButton(icon: const Icon(Icons.search), onPressed: () {})
+              IconButton(
+                  icon: const Icon(Icons.search),
+                  onPressed: () {
+                    Share.share('check out my website https://example.com');
+                  })
             ]),
         body: const SafeArea(
           child: EventsBodyView(),

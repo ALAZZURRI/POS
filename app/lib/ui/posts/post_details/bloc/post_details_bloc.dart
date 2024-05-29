@@ -8,8 +8,7 @@ import '../../../../app.dart';
 
 @Injectable()
 class PostDetailsBloc extends BaseBloc<PostDetailsEvent, PostDetailsState> {
-  PostDetailsBloc(
-      this._getCommentsUseCase, this._addCommentUseCase, this._addLikeUseCase)
+  PostDetailsBloc(this._getCommentsUseCase, this._addLikeUseCase)
       : super(PostDetailsState()) {
     on<PostDetailsPageInitiated>(
       _onPostDetailsPageInitiated,
@@ -26,23 +25,12 @@ class PostDetailsBloc extends BaseBloc<PostDetailsEvent, PostDetailsState> {
       transformer: log(),
     );
 
-    on<CommentContentTextFieldChanged>(
-      _onCommentContentTextFieldChanged,
-      transformer: distinct(),
-    );
-
-    on<AddCommentButtonPressed>(
-      _onAddCommentButtonPressed,
-      transformer: log(),
-    );
-
     on<AddLikeButtonPressed>(
       _onAddLikeButtonPressed,
       transformer: log(),
     );
   }
   final GetCommentsUseCase _getCommentsUseCase;
-  final AddCommentUseCase _addCommentUseCase;
   final AddLikeUseCase _addLikeUseCase;
 
   FutureOr<void> _onPostDetailsPageInitiated(
@@ -101,30 +89,6 @@ class PostDetailsBloc extends BaseBloc<PostDetailsEvent, PostDetailsState> {
       doOnSuccessOrError: doOnSuccessOrError,
       handleLoading: false,
       maxRetries: 3,
-    );
-  }
-
-  void _onCommentContentTextFieldChanged(
-      CommentContentTextFieldChanged event, Emitter<PostDetailsState> emit) {
-    emit(state.copyWith(
-      commentContent: event.commentContent,
-    ));
-  }
-
-  FutureOr<void> _onAddCommentButtonPressed(
-      AddCommentButtonPressed event, Emitter<PostDetailsState> emit) {
-    return runBlocCatching(
-      action: () async {
-        await _addCommentUseCase.execute(AddCommentInput(
-          postId: event.postId,
-          content: state.commentContent,
-        ));
-        await navigator.pop();
-      },
-      handleError: true,
-      doOnError: (e) async {
-        emit(state.copyWith(actionException: e));
-      },
     );
   }
 

@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'remote_community_members_model.dart';
+
 part 'remote_community_model.freezed.dart';
 part 'remote_community_model.g.dart';
 
@@ -18,6 +20,8 @@ class RemoteCommunityModel with _$RemoteCommunityModel {
     @JsonKey(name: 'isOwnerCommunity') bool? isOwnerCommunity,
     @JsonKey(name: 'isJoined') bool? isJoined,
     @JsonKey(name: 'coverImageUrl') String? coverImageUrl,
+    @JsonKey(name: 'communitiesyMembers')
+    List<RemoteCommunityMembersModel>? communityMemebers,
   }) = _RemoteCommunityModel;
 
   factory RemoteCommunityModel.fromJson(Map<String, dynamic> json) =>

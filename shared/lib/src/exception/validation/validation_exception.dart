@@ -14,6 +14,7 @@ class ValidationException extends AppException {
 enum ValidationExceptionKind {
   invalidEmail,
   emptyEmail,
+  emptyPassword,
   emptyCommentContent,
   invalidPassword,
   invalidUserName,

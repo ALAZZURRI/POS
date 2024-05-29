@@ -40,6 +40,23 @@ class AppApiService {
     );
   }
 
+  Future<DataResponse<ApiAuthResponseData>?> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    return _noneAuthAppServerApiClient.request(
+      method: RestMethod.post,
+      path: '/Authentication/changePassword',
+      body: {
+        'email': 'ahmadrahahleh091@gmail.com',
+        'currentPassword': currentPassword,
+        'newPassword': newPassword,
+      },
+      decoder: (json) =>
+          ApiAuthResponseData.fromJson(json as Map<String, dynamic>),
+    );
+  }
+
   Future<DataResponse<ApiAuthResponseData2>?> sendOTP(
       {required String email}) async {
     return _noneAuthAppServerApiClient.request(

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../app.dart';
-import '../comments/screens/comments_screen.dart';
 
 class ItemCommentAction extends StatelessWidget {
-  final String label;
+  final String postId;
+  final String numberOfComments;
 
-  const ItemCommentAction({required this.label, super.key});
+  const ItemCommentAction(
+      {required this.postId, required this.numberOfComments, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +21,16 @@ class ItemCommentAction extends StatelessWidget {
                 isScrollControlled: true,
                 showDragHandle: true,
                 builder: (context) {
-                  return const FractionallySizedBox(
+                  return FractionallySizedBox(
                     heightFactor: 0.9,
-                    child: CommentsScreen(),
+                    child: CommentsBodyView(
+                      postId: postId,
+                    ),
                   );
                 });
           },
         ),
-        Text(label),
+        Text(numberOfComments),
       ],
     );
   }

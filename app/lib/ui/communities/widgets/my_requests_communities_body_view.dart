@@ -1,94 +1,144 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
+import 'package:domain/domain.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
+
+import '../../../../common_view/common_scaffold.dart';
+import '../../../../common_view/paged_view/common_paged_list_view.dart';
+import '../../../../common_view/paged_view/controller/common_paging_controller.dart';
+import '../../../../common_view/shimmer/rounded_rectangle_shimmer.dart';
+import '../../../../common_view/shimmer/shimmer_loading.dart';
 import '../../../app.dart';
 
-class MyRequestsCommunitiesBodyView extends StatelessWidget {
+@RoutePage()
+class MyRequestsCommunitiesBodyView extends StatefulWidget {
   const MyRequestsCommunitiesBodyView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ListView.separated(
-      itemCount: 30, // Replace with the actual number of users
-      separatorBuilder: (BuildContext context, int index) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Divider(
-          color: Colors.grey.shade300,
+  State<StatefulWidget> createState() {
+    return _MyRequestsCommunitiesBodyViewState();
+  }
+}
+
+class _MyRequestsCommunitiesBodyViewState extends BasePageState<
+    MyRequestsCommunitiesBodyView, MyRequestsCommunitiesBloc> {
+  late final _pagingController =
+      CommonPagingController<RequestsCommunityEntity>()..disposeBy(disposeBag);
+
+  @override
+  void initState() {
+    super.initState();
+    bloc.add(const MyRequestsCommunitiesPageInitiated());
+    _pagingController.listen(
+      onLoadMore: () => bloc.add(const MyRequestsCommunitiesLoadMore()),
+    );
+  }
+
+  @override
+  Widget buildPageListeners({required Widget child}) {
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<MyRequestsCommunitiesBloc, MyRequestsCommunitiesState>(
+          listenWhen: (previous, current) =>
+              previous.requests != current.requests,
+          listener: (context, state) {
+            _pagingController.appendLoadMoreOutput(state.requests);
+          },
+        ),
+        BlocListener<MyRequestsCommunitiesBloc, MyRequestsCommunitiesState>(
+          listenWhen: (previous, current) =>
+              previous.loadRequestException != current.loadRequestException,
+          listener: (context, state) {
+            _pagingController.error = state.loadRequestException;
+          },
+        ),
+      ],
+      child: child,
+    );
+  }
+
+  @override
+  Widget buildPage(BuildContext context) {
+    return CommonScaffold(
+      body: SafeArea(
+        child:
+            BlocBuilder<MyRequestsCommunitiesBloc, MyRequestsCommunitiesState>(
+          buildWhen: (previous, current) =>
+              previous.loadRequestException != current.loadRequestException ||
+              previous.isShimmerLoading != current.isShimmerLoading,
+          builder: (context, state) {
+            return RefreshIndicator(
+              onRefresh: () {
+                final completer = Completer<void>();
+                bloc.add(
+                    MyRequestsCommunitiesPageRefreshed(completer: completer));
+                return completer.future;
+              },
+              child: state.isShimmerLoading
+                  ? const _ListViewLoader()
+                  : CommonPagedListView<RequestsCommunityEntity>(
+                      noItemsFoundIndicator: Center(
+                        // Display a "No MyRequestsCommunities Found" message when empty
+                        child: Text(S.current.events_empty_title_label,
+                            style: const TextStyle(fontSize: 16)),
+                      ),
+                      pagingController: _pagingController,
+                      itemBuilder: (context, community, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: Dimens.d8.responsive(),
+                            vertical: Dimens.d4.responsive(),
+                          ),
+                          child: ShimmerLoading(
+                            isLoading: state
+                                .isShimmerLoading, // Show shimmer only when loading
+                            loadingWidget: const _LoadingItem(),
+                            child: Text(community.communityName),
+                          ),
+                        );
+                      },
+                    ),
+            );
+          },
         ),
       ),
-      itemBuilder: (context, index) {
-        return UserListItem(
-          name: 'User $index',
-          mobile: 'Android Developer',
-          // Replace with the actual image URL or AssetImage
-          imageUrl: 'https://i.pravatar.cc/150?img=4',
-          icon: Icons.menu_open_sharp,
-          onAddPressed: () {
-            _showModalBottomSheet(context);
-          },
-        );
-      },
     );
   }
 }
 
-void _showModalBottomSheet(BuildContext context) {
-  showModalBottomSheet(
-    context: context,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.only(
-        topLeft: Radius.circular(20.0),
-        topRight: Radius.circular(20.0),
-      ),
-    ),
-    builder: (BuildContext context) {
-      return Container(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: 16),
-            _buildBottomSheetItem(context,
-                icon: Icons.done, label: S.current.approval_label, onTap: () {
-              Navigator.pop(context);
-            }),
-            const SizedBox(height: 16),
-            _buildBottomSheetItem(context,
-                icon: Icons.close, label: S.current.rejcect_label, onTap: () {
-              Navigator.pop(context);
-            }),
-          ],
-        ),
-      );
-    },
-  );
+class _LoadingItem extends StatelessWidget {
+  const _LoadingItem();
+
+  @override
+  Widget build(BuildContext context) {
+    return RounedRectangleShimmer(
+      width: double.infinity,
+      height: Dimens.d60.responsive(),
+    );
+  }
 }
 
-Widget _buildBottomSheetItem(BuildContext context,
-    {required IconData icon,
-    required String label,
-    required VoidCallback onTap}) {
-  return InkWell(
-    onTap: onTap,
-    child: Row(
-      children: [
-        Container(
-          width: 32,
-          height: 32,
-          decoration: ShapeDecoration(
-            color: Colors.grey.withOpacity(0.10),
-            shape: const CircleBorder(
-              side: BorderSide(width: 1, color: Colors.transparent),
-            ),
-          ),
-          child: Icon(
-            icon,
-            size: 24,
-            color: Colors.black,
-          ),
+class _ListViewLoader extends StatelessWidget {
+  const _ListViewLoader();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: UiConstants.shimmerItemCount,
+      itemBuilder: (context, index) => Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: Dimens.d8.responsive(),
+          vertical: Dimens.d4.responsive(),
         ),
-        const SizedBox(width: 8),
-        Text(label),
-      ],
-    ),
-  );
+        child: const ShimmerLoading(
+          loadingWidget: _LoadingItem(),
+          isLoading: true,
+          child: _LoadingItem(),
+        ),
+      ),
+    );
+  }
 }

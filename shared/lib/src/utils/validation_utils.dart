@@ -27,7 +27,7 @@ class ValidationUtils {
 
   /// Check if a string is empty email.
   /// Return true if it is valid.
-  static bool isEmptyEmail(String email) {
+  static bool isEmpty(String email) {
     if (email.isEmpty) {
       return false;
     }

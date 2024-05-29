@@ -18,7 +18,7 @@ class AppNavigatorImpl extends AppNavigator with LogMixin {
 
   final tabRoutes = [
     const HomeRoute(),
-    CommunitiesRoute(),
+    const CommunitiesRoute(),
     const LeaderboardRoute(),
     const HubRoute(),
   ];

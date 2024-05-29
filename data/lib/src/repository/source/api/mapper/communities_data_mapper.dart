@@ -3,11 +3,14 @@ import 'package:injectable/injectable.dart';
 
 import '../../../../../data.dart';
 import '../../../../communities/models/remote_community_model.dart';
+import 'community_members._data_mapper.dart';
 
 @Injectable()
 class CommunitiesDataMapper
     extends BaseDataMapper<RemoteCommunityModel, CommunityEntity> {
-  CommunitiesDataMapper();
+  CommunitiesDataMapper(this._communityMembersDataMapper);
+
+  final CommunityMembersDataMapper _communityMembersDataMapper;
 
   @override
   CommunityEntity mapToEntity(RemoteCommunityModel? data) {
@@ -24,6 +27,8 @@ class CommunitiesDataMapper
       isJoined: data?.isJoined ?? CommunityEntity.defaultisJoined,
       coverImageUrl:
           data?.coverImageUrl ?? CommunityEntity.defaultCoverImageUrl,
+      communityMembers:
+          _communityMembersDataMapper.mapToListEntity(data?.communityMemebers ),
     );
   }
 }

@@ -121,12 +121,13 @@ class ItemPostView extends BaseWidget {
     return Row(
       children: [
         ItemFavoriteAction(
-          label: postEntity.numberOfLikes,
+          numberOfLikes: postEntity.numberOfLikes,
           isFavorite: postEntity.isLikedByCurrentUser,
           postId: postEntity.postID,
         ),
         ItemCommentAction(
-          label: postEntity.numberOfComments.toString(),
+          numberOfComments: postEntity.numberOfComments.toString(),
+          postId: postEntity.postID,
         ),
       ],
     );

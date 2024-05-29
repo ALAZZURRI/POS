@@ -28,8 +28,6 @@
   "reset_password":"Reset Password",
   "delete_community_title":"Delete Community",
   "delete_community_desc":"are you sure you want to delete your community ?",
-  "delete_community_title":"Delete Community",
-  "delete_community_desc":"are you sure you want to delete your community ?",
   "delete_label":"Delete",
   "event_enrolled_title":"Event Enrolled!",
   "event_enrolled_desc":"Your enrollment for the event is confirmed , you want add date to your calendar?",
@@ -38,7 +36,6 @@
   "done_label":"Done",
 "got_it_label":"Got It",
 "join_label": "Join",
-"joined_label": "Joined",
 "pending_label": "Pending",
 "create_community_title":"Community Created!",
 "create_community_desc":"Congratulations! You've successfully created a new team. Now you can collaborate and work together with your community members to achieve your goals ",
@@ -208,7 +205,11 @@
   "na":"N/A",
   "location_datetime":"Loction & Datetime",
   "internet_currently_unavailable":"Internet is currently unavailable",
-      "message":"Message"
+  "message":"Message",
+  "comments_empty_title_label":"لا توجد تعليقات حالياً",
+  "likes_empty_title_label":"لا توجد إعجابات حالياً",
+  "likes_label":"Likes"
+
 
 
 }

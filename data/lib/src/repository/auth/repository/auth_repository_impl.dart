@@ -53,6 +53,15 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    await _authRemoteDataSource.changePassword(
+        currentPassword: currentPassword, newPassword: newPassword);
+  }
+
+  @override
   Future<void> sendOTP({required String email}) async {
     await _authRemoteDataSource.sendOTP(email: email);
   }

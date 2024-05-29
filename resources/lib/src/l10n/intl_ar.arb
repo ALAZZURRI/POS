@@ -139,10 +139,8 @@
 "quizzes_sub_title_label": "تحدَّ نفسك، اختبر نفسك: ارتقِ بكل لحظة.",
 "polls_title_label": "استطلاعات الرأي",
 "polls_sub_title_label": "عبر عن آرائك: إطلاق العنان لقوة استطلاعات الرأي.",
-"challenges_title_label": "التحديات",
 "explore_categories_label": "استكشاف التصنيفات",
 "available_challenges_label": "التحديات المتاحة",
-"joined_label": "منظم",
 "completed_label": "مكتمل",
 "available_label": "متاح",
 "my_challenges_title_label": "تحدياتي",
@@ -210,9 +208,9 @@
   "na":"N/A",
   "location_datetime":"Loction & Datetime",
   "internet_currently_unavailable":"الإنترنت غير متوفر حاليًا",
-    "message":"الرسالة"
-
-
-
+  "message":"الرسالة",
+  "comments_empty_title_label":"لا توجد تعليقات حالياً",
+  "likes_empty_title_label":"لا توجد إعجابات حالياً",
+  "likes_label":"الإعجابات"
 
 }

@@ -18,7 +18,7 @@ class AddCommentUseCase
   @protected
   @override
   Future<AddCommentOutput> buildUseCase(AddCommentInput input) async {
-    if (!ValidationUtils.isValidEmail(input.content)) {
+    if (!ValidationUtils.isEmpty(input.content)) {
       throw const ValidationException(
           ValidationExceptionKind.emptyCommentContent);
     }

@@ -5,7 +5,6 @@ import 'package:shared/shared.dart';
 import '../../../domain.dart';
 import '../../base/usecase/future/base_future_use_case.dart';
 import '../../base/usecase/io/base_input.dart';
-import '../../base/usecase/io/base_output.dart';
 
 part 'verify_token_use_case.freezed.dart';
 
@@ -22,7 +21,7 @@ class VerifyTokenUseCase
     if (!ValidationUtils.isValidEmail(input.email)) {
       throw const ValidationException(ValidationExceptionKind.invalidEmail);
     }
-    if (!ValidationUtils.isEmptyEmail(input.token)) {
+    if (!ValidationUtils.isEmpty(input.token)) {
       throw const ValidationException(ValidationExceptionKind.emptyEmail);
     }
     await _repository.verifyToken(email: input.email, token: input.token);

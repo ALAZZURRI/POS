@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../domain.dart';
+
 part 'community_entity.freezed.dart';
 
 @freezed
@@ -16,6 +18,8 @@ class CommunityEntity with _$CommunityEntity {
     @Default(CommunityEntity.defaultIsOwnerCommunity) bool isOwnerCommunity,
     @Default(CommunityEntity.defaultisJoined) bool isJoined,
     @Default(CommunityEntity.defaultCoverImageUrl) String coverImageUrl,
+    @Default(CommunityEntity.defaultCommunityMembers)
+    List<CommunityMembersEntity> communityMembers,
   }) = _CommunityEntity;
 
   static const defaultId = '';
@@ -28,4 +32,5 @@ class CommunityEntity with _$CommunityEntity {
   static const defaultIsOwnerCommunity = false;
   static const defaultisJoined = false;
   static const defaultCoverImageUrl = '';
+  static const List<CommunityMembersEntity> defaultCommunityMembers = [];
 }

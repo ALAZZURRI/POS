@@ -8,7 +8,8 @@ import '../../../../app.dart';
 
 @Injectable()
 class CommentsBloc extends BaseBloc<CommentsEvent, CommentsState> {
-  CommentsBloc(this._getCommentsUseCase) : super(CommentsState()) {
+  CommentsBloc(this._getCommentsUseCase, this._addCommentUseCase)
+      : super(CommentsState()) {
     on<CommentsPageInitiated>(
       _onCommentsPageInitiated,
       transformer: log(),
@@ -23,8 +24,19 @@ class CommentsBloc extends BaseBloc<CommentsEvent, CommentsState> {
       _onCommentsPageRefreshed,
       transformer: log(),
     );
+
+    on<CommentContentTextFieldChanged>(
+      _onCommentContentTextFieldChanged,
+      transformer: distinct(),
+    );
+
+    on<AddCommentButtonPressed>(
+      _onAddCommentButtonPressed,
+      transformer: log(),
+    );
   }
   final GetCommentsUseCase _getCommentsUseCase;
+  final AddCommentUseCase _addCommentUseCase;
 
   FutureOr<void> _onCommentsPageInitiated(
       CommentsPageInitiated event, Emitter<CommentsState> emit) async {
@@ -69,18 +81,43 @@ class CommentsBloc extends BaseBloc<CommentsEvent, CommentsState> {
   }) async {
     return runBlocCatching(
       action: () async {
-        emit(state.copyWith(loadCommentsException: null));
+        emit(state.copyWith(exception: null));
         final output = await _getCommentsUseCase.execute(
             GetCommentsInput(postId: postId), isInitialLoad);
         emit(state.copyWith(comments: output));
       },
       doOnError: (e) async {
-        emit(state.copyWith(loadCommentsException: e));
+        emit(state.copyWith(exception: e));
       },
       doOnSubscribe: doOnSubscribe,
       doOnSuccessOrError: doOnSuccessOrError,
       handleLoading: false,
       maxRetries: 3,
+    );
+  }
+
+  void _onCommentContentTextFieldChanged(
+      CommentContentTextFieldChanged event, Emitter<CommentsState> emit) {
+    emit(state.copyWith(
+      commentContent: event.commentContent,
+    ));
+  }
+
+  FutureOr<void> _onAddCommentButtonPressed(
+      AddCommentButtonPressed event, Emitter<CommentsState> emit) {
+    return runBlocCatching(
+      action: () async {
+        await _addCommentUseCase.execute(AddCommentInput(
+          postId: event.postId,
+          content: state.commentContent,
+        ));
+        emit(state.copyWith(commentContent: ''));
+        add(CommentsPageInitiated(postId: event.postId));
+      },
+      handleError: true,
+      doOnError: (e) async {
+        emit(state.copyWith(exception: e));
+      },
     );
   }
 }

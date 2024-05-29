@@ -78,24 +78,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       action: () async {
         emit(state.copyWith(isShimmerLoading: true));
         await _addLikeUseCase.execute(AddLikeInput(postId: event.postId));
-
-        final post = state.posts.data
-            .firstWhere((element) => element.postID == event.postId);
-
-        // Create a new updated post
-        final updatedPost = post.copyWith(
-            numberOfLikes: 100); // Assuming `likes` is the field to update
-
-        // Create a new list with the updated post
-        final updatedPosts = state.posts.data.map((element) {
-          return element.postID == event.postId ? updatedPost : element;
-        }).toList();
-        emit(state.copyWith(isShimmerLoading: false));
-        // Emit the new state with the updated posts list
-        emit(state.copyWith(
-            posts: LoadMoreOutput(
-                data:
-                    updatedPosts))); // Assuming `Data` is the wrapper class for posts
+        add(const HomeContentPageInitiated());
       },
       handleError: false,
       doOnError: (e) async {

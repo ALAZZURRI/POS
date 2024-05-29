@@ -35,6 +35,5 @@ class _PostsDetailsState
       ),
       body: PostsDetailsBodyView(postEntity: widget.postEntity),
     );
-    ;
   }
 }

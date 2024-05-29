@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:domain/domain.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../base/bloc/base_bloc_event.dart';
@@ -29,3 +30,4 @@ class CommunitiesLoadMore extends CommunitiesListEvent
     with _$CommunitiesLoadMore {
   const factory CommunitiesLoadMore() = _CommunitiesLoadMore;
 }
+

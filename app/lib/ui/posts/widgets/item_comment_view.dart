@@ -1,19 +1,16 @@
+import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
+import 'package:shared/shared.dart';
 
 import '../../../utils/app_theme.dart';
 
-class ItemComment extends StatelessWidget {
-  final String name;
-  final String comment;
-  final String imageUrl;
+class ItemCommentView extends StatelessWidget {
+  final CommentEntity commentEntity;
+  final void Function(CommentEntity) onAddCommentCallback;
 
-  final String date;
-
-  const ItemComment({
-    required this.name,
-    required this.imageUrl,
-    required this.comment,
-    required this.date,
+  const ItemCommentView({
+    required this.commentEntity,
+    required this.onAddCommentCallback,
     super.key,
   });
 
@@ -23,7 +20,8 @@ class ItemComment extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 32.0,
-          backgroundImage: NetworkImage(imageUrl),
+          backgroundImage: NetworkImage(
+              '${UrlConstants.imageBaseUrl}${commentEntity.userImage!}'),
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -33,19 +31,19 @@ class ItemComment extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                name,
+                commentEntity.userName!,
                 style: AppThemes.textTheme()
                     .titleMedium
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
               Text(
-                date,
+                '',
                 textAlign: TextAlign.center,
                 style: AppThemes.textTheme().bodyMedium?.copyWith(
                     fontWeight: FontWeight.w500, color: Colors.grey.shade700),
               ),
               Text(
-                comment,
+                commentEntity.content!,
                 style: AppThemes.textTheme().labelLarge,
               ),
             ],

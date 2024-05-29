@@ -2,22 +2,15 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../app.dart';
+import '../../../../common_view/common_scaffold.dart';
 
 @RoutePage()
-class ChangePasswordScreen extends StatefulWidget {
+class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});
 
   @override
-  State<StatefulWidget> createState() {
-    return _ChangePasswordScreenState();
-  }
-}
-
-class _ChangePasswordScreenState
-    extends BasePageState<ChangePasswordScreen, ChangePasswordBloc> {
-  @override
-  Widget buildPage(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) {
+    return CommonScaffold(
         body: const ChangePasswordBodyView(),
         appBar: AppBar(
           title: Text(

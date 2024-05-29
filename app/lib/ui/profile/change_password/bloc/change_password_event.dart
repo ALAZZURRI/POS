@@ -9,7 +9,30 @@ abstract class ChangePasswordEvent extends BaseBlocEvent {
 }
 
 @freezed
-class ChangePasswordScreenInitiated extends ChangePasswordEvent
-    with _$ChangePasswordScreenInitiated {
-  const factory ChangePasswordScreenInitiated() = _ChangePasswordScreenInitiated;
+class CurrentPasswordTextFieldChangedChangePasswordEvent extends ChangePasswordEvent with _$CurrentPasswordTextFieldChangedChangePasswordEvent {
+  const factory CurrentPasswordTextFieldChangedChangePasswordEvent({
+    required String currentPassword,
+  }) = _CurrentPasswordTextFieldChangedChangePasswordEvent;
+}
+
+@freezed
+class PasswordTextFieldChangedChangePasswordEvent extends ChangePasswordEvent
+    with _$PasswordTextFieldChangedChangePasswordEvent {
+  const factory PasswordTextFieldChangedChangePasswordEvent({
+    required String password,
+  }) = _PasswordTextFieldChangedChangePasswordEvent;
+}
+
+@freezed
+class ConfirmPasswordTextFieldChangedChangePasswordEvent extends ChangePasswordEvent
+    with _$ConfirmPasswordTextFieldChangedChangePasswordEvent {
+  const factory ConfirmPasswordTextFieldChangedChangePasswordEvent({
+    required String confirmPassword,
+  }) = _ConfirmPasswordTextFieldChangedChangePasswordEvent;
+}
+
+
+@freezed
+class ChnagePasswordButtonPressed extends ChangePasswordEvent with _$ChnagePasswordButtonPressed {
+  const factory ChnagePasswordButtonPressed() = _ChnagePasswordButtonPressed;
 }
