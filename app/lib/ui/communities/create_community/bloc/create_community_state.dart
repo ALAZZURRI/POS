@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../../base/bloc/base_bloc_state.dart';
 
@@ -9,7 +10,7 @@ class CreateCommunityState extends BaseBlocState with _$CreateCommunityState {
   const factory CreateCommunityState({
     @Default('') String title,
     @Default('') String about,
-    @Default('') Object image,
+    @Default(null) XFile? image,
     @Default('') String onPageError,
     @Default(false) bool showLoginButtonLoading,
   }) = _CreateCommunityState;

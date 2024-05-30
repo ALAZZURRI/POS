@@ -6,11 +6,16 @@ class CustomSliverGrid extends StatelessWidget {
   const CustomSliverGrid({
     required this.onTap,
     required this.builder,
+    required this.size,
     super.key,
   });
 
   final Widget Function(int index) builder;
-  final void Function(int index) onTap;
+  final int size;
+
+  final void Function(
+    int index,
+  ) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +39,7 @@ class CustomSliverGrid extends StatelessWidget {
             ),
           );
         },
-        childCount: 10,
+        childCount: size,
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:domain/domain.dart';
 import 'package:injectable/injectable.dart';
@@ -123,7 +124,7 @@ class CommunitiesRemoteDataSourceImpl implements CommunitiesRemoteDataSource {
   FutureOr<Object?> createCommunity(
       {required String title,
       required String about,
-      required Object coverImage}) async {
+      required File coverImage}) async {
     final result = await _appApiService.createCommunity(
         title: title, about: about, image: coverImage);
     return result?.data;
@@ -168,7 +169,7 @@ abstract class CommunitiesRemoteDataSource {
   FutureOr<Object?> createCommunity(
       {required String title,
       required String about,
-      required Object coverImage});
+      required File coverImage});
 
   FutureOr<Object?> editCommunity(
       {required String id,

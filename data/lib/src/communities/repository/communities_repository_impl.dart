@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:domain/domain.dart';
 import 'package:injectable/injectable.dart';
@@ -100,7 +101,7 @@ class CommunitiesRepositoryImpl implements CommunitiesRepository {
   FutureOr<Object?> createCommunity(
       {required String title,
       required String about,
-      required Object coverImage}) async {
+      required File coverImage}) async {
     await _communitiesRemoteDataSource.createCommunity(
         title: title, about: about, coverImage: coverImage);
     return null;

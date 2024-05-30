@@ -1,6 +1,7 @@
-import 'package:app/app.dart';
-import 'package:app/utils/app_theme.dart';
 import 'package:flutter/material.dart';
+
+import '../../../app.dart';
+import '../../../utils/app_theme.dart';
 
 class UploadImageView extends StatelessWidget {
   final String? imageUrl;

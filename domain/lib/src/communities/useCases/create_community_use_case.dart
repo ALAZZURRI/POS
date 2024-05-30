@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
@@ -31,7 +33,7 @@ class CreateCommunityInput extends BaseInput with _$CreateCommunityInput {
   const factory CreateCommunityInput({
     required String title,
     required String about,
-    required Object coverImage,
+    required File coverImage,
   }) = _CreateCommunityInput;
 }
 

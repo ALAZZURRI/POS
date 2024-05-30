@@ -23,10 +23,11 @@ class CommunityOwnerView extends BaseWidget {
       child: Row(
         children: [
           CustomNetworkImage(
+              source: Source.Network,
               url: imageUrl,
               width: Dimens.d56.responsive(),
               height: Dimens.d56.responsive(),
-              type: ImageType.Circle),
+              shape: ImageShape.Circle),
           SizedBox(width: Dimens.d8.responsive()),
           Expanded(
             child: Column(

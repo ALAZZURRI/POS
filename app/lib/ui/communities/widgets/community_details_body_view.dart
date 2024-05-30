@@ -1,14 +1,12 @@
 import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
 import '../../../app.dart';
 import '../../../common_view/custom_section_child_view.dart';
 import '../../../common_view/custom_sliver_app_bar.dart';
+import '../../../common_view/custom_sliver_grid.dart';
 import '../../../common_view/custom_spacer.dart';
-import '../../../common_view/paged_view/common_paged_sliver_grid.dart';
-import '../../../common_view/paged_view/controller/common_paging_controller.dart';
 
 class CommunityDetailsBodyView extends StatefulWidget {
   const CommunityDetailsBodyView({required this.communityEntity, super.key});
@@ -23,45 +21,6 @@ class CommunityDetailsBodyView extends StatefulWidget {
 
 class _CommunityDetailsBodyViewState
     extends BasePageState<CommunityDetailsBodyView, CommunityDetailsBloc> {
-  late final _pagingController =
-      CommonPagingController<CommunityMembersEntity>()..disposeBy(disposeBag);
-
-  @override
-  void initState() {
-    super.initState();
-    bloc.add(CommunityDetailsPageInitiated(
-        communityId: widget.communityEntity.communityId));
-    _pagingController.listen(
-      onLoadMore: () => bloc.add(CommunityMembersLoadMore(
-          communityId: widget.communityEntity.communityId)),
-    );
-  }
-
-  @override
-  Widget buildPageListeners({required Widget child}) {
-    return MultiBlocListener(
-      listeners: [
-        BlocListener<CommunityDetailsBloc, CommunityDetailsState>(
-          listenWhen: (previous, current) {
-            return previous.communityMembers != current.communityMembers;
-          },
-          listener: (context, state) {
-            _pagingController.appendLoadMoreOutput(state.communityMembers);
-          },
-        ),
-        BlocListener<CommunityDetailsBloc, CommunityDetailsState>(
-          listenWhen: (previous, current) =>
-              previous.loadCommunityMembersException !=
-              current.loadCommunityMembersException,
-          listener: (context, state) {
-            _pagingController.error = state.loadCommunityMembersException;
-          },
-        ),
-      ],
-      child: child,
-    );
-  }
-
   @override
   Widget buildPage(BuildContext context) {
     return Container(
@@ -128,7 +87,7 @@ class _CommunityDetailsBodyViewState
               widget.communityEntity.about,
             ),
             _buildVerticalSpacer(Dimens.d16.responsive()),
-            _buildSectionTitle(S.current.members_label),
+            _buildSectionTitle(),
           ],
         ),
       ),
@@ -146,18 +105,16 @@ class _CommunityDetailsBodyViewState
   }
 
   Widget _buildMembersList() {
-    return CommonPagedSliverGrid<CommunityMembersEntity>(
-      pagingController: _pagingController,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4,
-        crossAxisSpacing: 0,
-        mainAxisSpacing: 0,
-        childAspectRatio: 0.80,
-      ),
-      itemBuilder: (context, item, index) => MemberGridItem(
-        imageUrl: '${UrlConstants.imageBaseUrl}${item.userImage}',
-        title: item.userName!,
-      ),
+    return CustomSliverGrid(
+    size:  widget.communityEntity.communityMembers.length,
+      onTap: (int index) {},
+      builder: (int index) {
+        final item = widget.communityEntity.communityMembers[index];
+        return MemberGridItem(
+          imageUrl: '${UrlConstants.imageBaseUrl}${item.userImage}',
+          title: item.userName!,
+        ); // Replace this with your dynamic child widget logic
+      },
     );
   }
 
@@ -191,10 +148,25 @@ class _CommunityDetailsBodyViewState
         type: SpaceType.vertical, spaceValue: height.responsive());
   }
 
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: AppTextStyles.s16w700Scrim(),
+  Widget _buildSectionTitle() {
+    return Row(
+      children: [
+        Text(
+          S.current.members_label,
+          style: AppTextStyles.s16w700Scrim(),
+        ),
+        const Spacer(),
+        InkWell(
+          onTap: () {
+            navigator
+                .push(AppRouteInfo.communityMembers(widget.communityEntity));
+          },
+          child: Text(
+            S.current.see_all_label,
+            style: AppTextStyles.s14w700Scrim(),
+          ),
+        )
+      ],
     );
   }
 

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import '../../../domain.dart';
 
@@ -32,7 +33,7 @@ abstract class CommunitiesRepository {
   FutureOr<Object?> createCommunity(
       {required String title,
       required String about,
-      required Object coverImage});
+      required File coverImage});
 
   FutureOr<Object?> editCommunity(
       {required String id,

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
@@ -399,14 +401,15 @@ class AppApiService {
   Future<DataResponse<Object>?> createCommunity(
       {required String title,
       required String about,
-      required Object image}) async {
+      required File image}) async {
     return _authAppServerApiClient.request(
         method: RestMethod.post,
         path: '/Communities/createCommunity',
         body: FormData.fromMap({
           'Title': title,
           'About': about,
-          'CoverImage': image,
+          'CoverImage': await MultipartFile.fromFile(image.path,
+              filename: image.path.split('/').last),
         }));
   }
 

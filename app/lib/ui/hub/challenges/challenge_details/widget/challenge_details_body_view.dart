@@ -84,6 +84,7 @@ class ChallengeDetailsBodyView extends StatelessWidget {
 
   Widget _buildChallengersList() {
     return CustomSliverGrid(
+      size: 10,
       onTap: (int index) {},
       builder: (int index) {
         return MemberGridItem(

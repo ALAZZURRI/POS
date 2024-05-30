@@ -24,6 +24,8 @@ class AppRouteInfo with _$AppRouteInfo {
       _CommunityDetails;
   const factory AppRouteInfo.createCommunity() = _CreateCommunity;
   const factory AppRouteInfo.editCommunity() = _EditCommunity;
+    const factory AppRouteInfo.communityMembers(CommunityEntity communityEntity) = _CommunityMembers;
+
   const factory AppRouteInfo.myCommunities() = _MyCommunities;
   const factory AppRouteInfo.myRequestsCommunities() = _MyRequestsCommunities;
   const factory AppRouteInfo.eventsDetails(EventEntity eventEntity) =

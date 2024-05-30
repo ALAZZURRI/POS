@@ -7,8 +7,6 @@ class CreateCommunityBodyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CreateOrEditCommunityForm(
-      isEditMode: false,
-    );
+    return CreateOrEditCommunityForm();
   }
 }

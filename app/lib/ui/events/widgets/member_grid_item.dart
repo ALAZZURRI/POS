@@ -38,10 +38,11 @@ class MemberGridItem extends BaseWidget {
 
   Widget _buildMemberImage() {
     return CustomNetworkImage(
+      source: Source.Network,
       url: imageUrl,
       width: Dimens.d72.responsive(),
       height: Dimens.d72.responsive(),
-      type: ImageType.Circle,
+      shape: ImageShape.Circle,
     );
   }
 

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:domain/domain.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,6 +8,7 @@ import 'package:injectable/injectable.dart';
 import '../../../../app.dart';
 
 @Injectable()
+@LazySingleton()
 class CreateCommunityBloc
     extends BaseBloc<CreateCommunityEvent, CreateCommunityState> {
   CreateCommunityBloc(this._createCommunityUseCase)
@@ -34,10 +36,6 @@ class CreateCommunityBloc
 
   final CreateCommunityUseCase _createCommunityUseCase;
 
-  // bool _isCreateCommunityButtonEnabled(String email, String password) {
-  //   return email.isNotEmpty && password.isNotEmpty;
-  // }
-
   void _onTitleTextFieldChanged(
       TitleTextFieldChanged event, Emitter<CreateCommunityState> emit) {
     emit(state.copyWith(
@@ -63,11 +61,14 @@ class CreateCommunityBloc
   }
 
   FutureOr<void> _onCreateCommunityButtonPressed(
-      CreateCommunityButtonPressed event, Emitter<CreateCommunityState> emit) {
+      CreateCommunityButtonPressed event,
+      Emitter<CreateCommunityState> emit) async {
     return runBlocCatching(
       action: () async {
         await _createCommunityUseCase.execute(CreateCommunityInput(
-            title: state.title, about: state.about, coverImage: state.image));
+            title: state.title,
+            about: state.about,
+            coverImage: File(state.image!.path)));
         await navigator.pop(result: true);
       },
       handleError: true,

@@ -1,5 +1,6 @@
-import 'package:app/app.dart';
 import 'package:flutter/material.dart';
+
+import '../../../app.dart';
 
 class ProfileImage extends StatelessWidget {
   const ProfileImage({
@@ -16,10 +17,11 @@ class ProfileImage extends StatelessWidget {
     return Stack(
       children: [
         CustomNetworkImage(
+            source: Source.Network,
             url: imageUrl,
             width: Dimens.d100.responsive(),
             height: Dimens.d100.responsive(),
-            type: ImageType.Circle),
+            shape: ImageShape.Circle),
         Visibility(
           visible: isMe,
           child: Container(

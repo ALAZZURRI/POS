@@ -1,5 +1,6 @@
-import 'package:app/app.dart';
 import 'package:flutter/material.dart';
+
+import '../../../app.dart';
 
 class CircleWithTextWidget extends StatelessWidget {
   const CircleWithTextWidget(
@@ -20,10 +21,11 @@ class CircleWithTextWidget extends StatelessWidget {
         Padding(
             padding: EdgeInsets.all(Dimens.d16.responsive()),
             child: CustomNetworkImage(
+              source: Source.Network,
               height: Dimens.d64.responsive(),
               width: Dimens.d64.responsive(),
               url: imageUrl,
-              type: ImageType.Circle,
+              shape: ImageShape.Circle,
             )),
         Positioned(
           bottom: Dimens.d8.responsive(),

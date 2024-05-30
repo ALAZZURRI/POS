@@ -39,6 +39,7 @@ class AppRouter extends $AppRouter {
         AutoRoute(page: CommunityDetailsRoute.page),
         AutoRoute(page: CreateCommunityRoute.page),
         AutoRoute(page: EditCommunityRoute.page),
+        AutoRoute(page: CommunityMembersRoute.page),
         AutoRoute(page: MyCommunitiesRoute.page),
         AutoRoute(page: MyRequestsCommunitiesRoute.page),
         AutoRoute(page: EventsDetailsRoute.page),

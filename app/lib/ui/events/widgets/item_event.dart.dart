@@ -42,10 +42,11 @@ class ItemEventView extends BaseWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.all(Radius.circular(Dimens.d8.responsive())),
         child: CustomNetworkImage(
+          source: Source.Network,
           height: Dimens.d132.responsive(),
           width: Dimens.d100.responsive(),
           url: '${UrlConstants.imageBaseUrl}${eventEntity.coverImageName}',
-          type: ImageType.Box,
+          shape: ImageShape.Box,
         ),
       ),
     );

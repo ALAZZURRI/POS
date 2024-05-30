@@ -22,6 +22,8 @@ class AppRouteInfoMapper extends BaseRouteInfoMapper {
           CommunityDetailsRoute(communityEntity: communityEntity),
       createCommunity: () => const CreateCommunityRoute(),
       editCommunity: () => const EditCommunityRoute(),
+      communityMembers: (communityEntity) =>
+          CommunityMembersRoute(communityEntity: communityEntity),
       myCommunities: () => const MyCommunitiesRoute(),
       myRequestsCommunities: () => const MyRequestsCommunitiesRoute(),
       eventsDetails: (eventEntity) =>

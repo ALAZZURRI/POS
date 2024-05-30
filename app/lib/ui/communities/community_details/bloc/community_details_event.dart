@@ -40,10 +40,3 @@ class LeaveFromCommunityButtonPressed extends CommunityDetailsEvent
     @Default('') String userId,
   }) = _LeaveFromCommunityButtonPressed;
 }
-
-@freezed
-class CommunityMembersLoadMore extends CommunityDetailsEvent
-    with _$CommunityMembersLoadMore {
-  const factory CommunityMembersLoadMore({required String communityId}) =
-      _CommunityMembersLoadMore;
-}

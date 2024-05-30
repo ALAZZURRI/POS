@@ -83,10 +83,11 @@ Widget _buildProfileImage() {
           previous.isShimmerLoading != current.isShimmerLoading,
       builder: (context, state) {
         return CustomNetworkImage(
+          source: Source.Network,
           url: '${UrlConstants.imageBaseUrl}${state.userProfileImage}',
           width: 100,
           height: 100,
-          type: ImageType.Circle,
+          shape: ImageShape.Circle,
         );
       });
 }

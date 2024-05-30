@@ -1,58 +1,73 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dartx/dartx.dart';
 import 'package:flutter/material.dart';
 
+enum Source {
+  // Use a more descriptive name like ImageSource
+  Network,
+  Local,
+}
+
+enum ImageShape {
+  // Use a more descriptive name like ImageShape
+  Circle,
+  Box,
+}
+
 class CustomNetworkImage extends StatelessWidget {
-  final String url;
+  final String? url; // For Network images
+  final String? filePath; // For Local images
   final double width;
   final double height;
-  final ImageType type;
+  final Source source;
+  final ImageShape shape;
 
   const CustomNetworkImage({
-    required this.url,
+    required this.source,
     required this.width,
     required this.height,
-    required this.type,
+    this.url,
+    this.filePath,
+    this.shape = ImageShape.Box, // Set a default shape
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
-    switch (type) {
-      case ImageType.Circle:
-        return _buildCircleProfileImage();
-      case ImageType.Box:
-        return _buildBoxProfileImage();
-      default:
-        return Container();
-    }
-  }
-
-  Widget _buildCircleProfileImage() {
-    return Container(
-      padding: const EdgeInsets.all(24),
-      width: width,
-      height: height,
-      decoration: ShapeDecoration(
-        image: DecorationImage(
-          image: CachedNetworkImageProvider(url),
+    Widget image;
+    switch (source) {
+      case Source.Network:
+        image = CachedNetworkImage(
+          imageUrl: url!, // Ensure url is not null after check
+          width: width,
+          height: height,
           fit: BoxFit.cover,
-        ),
-        shape: const CircleBorder(
-          side: BorderSide(width: 2, color: Color(0xFFF6F8FE)),
-        ),
-      ),
-    );
-  }
+          placeholder: (context, url) => _buildPlaceholder(),
+          errorWidget: (context, url, error) => _buildErrorWidget(),
+        );
+        break;
+      case Source.Local:
+        image = !filePath.isNotNullOrBlank // Check for null and empty filePath
+            ? _buildErrorWidget()
+            : Image.file(
+                File(filePath!), // Ensure filePath is not null after check
+                width: width,
+                height: height,
+                fit: BoxFit.cover,
+              );
+        break;
+    }
 
-  Widget _buildBoxProfileImage() {
-    return CachedNetworkImage(
-      imageUrl: url,
-      width: width,
-      height: height,
-      fit: BoxFit.cover,
-      placeholder: (context, url) => _buildPlaceholder(),
-      errorWidget: (context, url, error) => _buildErrorWidget(),
-    );
+    if (shape == ImageShape.Circle) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(width / 2),
+        child: image,
+      );
+    } else {
+      return image;
+    }
   }
 
   Widget _buildPlaceholder() {
@@ -62,17 +77,16 @@ class CustomNetworkImage extends StatelessWidget {
   }
 
   Widget _buildErrorWidget() {
-    return const Center(
-      child: Icon(
-        Icons.error,
-        color: Colors.red,
+    return Container(
+      color: Colors.red.withOpacity(0.2),
+      height: height,
+      width: width,
+      child: const Center(
+        child: Icon(
+          Icons.error,
+          color: Colors.red,
+        ),
       ),
     );
   }
-}
-
-enum ImageType {
-  Circle,
-  Box,
-  // Add more types as needed
 }

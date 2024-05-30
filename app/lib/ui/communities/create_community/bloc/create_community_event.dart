@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../../base/bloc/base_bloc_event.dart';
 
@@ -27,7 +28,7 @@ class AboutTextFieldChanged extends CreateCommunityEvent
 @freezed
 class ImageFileChanged extends CreateCommunityEvent with _$ImageFileChanged {
   const factory ImageFileChanged({
-    required Object imageFile,
+    required XFile imageFile,
   }) = _ImageFileChanged;
 }
 

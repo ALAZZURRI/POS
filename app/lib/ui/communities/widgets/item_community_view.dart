@@ -51,10 +51,11 @@ class ItemCommunityView extends BaseWidget {
           borderRadius:
               BorderRadius.all(Radius.circular(Dimens.d8.responsive())),
           child: CustomNetworkImage(
+            source: Source.Network,
             height: Dimens.d100.responsive(),
             width: Dimens.d100.responsive(),
             url: '${UrlConstants.imageBaseUrl}${communityEntity.coverImageUrl}',
-            type: ImageType.Box,
+            shape: ImageShape.Box,
           ),
         ));
   }
@@ -86,21 +87,8 @@ class ItemCommunityView extends BaseWidget {
   }
 
   Widget _buildJoinChip() {
-    return InkWell(
-      onTap: () {
-        navigator.showDialog(
-          AppPopupInfo.successDialog(
-            title: S.current.request_sent_title,
-            message: S.current.request_sent_desc,
-            onPositiveButtonPressed: Func0(() async {}),
-            onNeutralButtonPressed: Func0(() async {}),
-          ),
-          useRootNavigator: true,
-        );
-      },
-      child: const ChipCommunity(
-        type: ChipType.Join,
-      ),
+    return ChipCommunity(
+      type: communityEntity.isJoined ? ChipType.Joined : ChipType.Join,
     );
   }
 }

@@ -54,6 +54,7 @@ export 'ui/communities/communities_list/bloc/communities.dart';
 export 'ui/communities/communities_list/screen/communities_screen.dart';
 export 'ui/communities/community_details/bloc/community_details.dart';
 export 'ui/communities/community_details/screen/community_details_screen.dart';
+export 'ui/communities/community_members/bloc/community_members.dart';
 export 'ui/communities/create_community/bloc/create_community.dart';
 export 'ui/communities/create_community/screen/create_community_screen.dart';
 export 'ui/communities/edit_community/bloc/edit_community.dart';
