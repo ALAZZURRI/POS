@@ -5,15 +5,17 @@ import 'package:shared/shared.dart';
 import '../../../common_view/base_widget.dart';
 import '../../../utils/app_theme.dart';
 import 'item_comment_action.dart';
-import 'item_favorite_action.dart';
+import 'item_like_action.dart';
 
 class ItemPostView extends BaseWidget {
   ItemPostView({
     required this.postEntity,
+    required this.onLikePressed,
     super.key,
   });
 
   final PostEntity postEntity;
+  final VoidCallback onLikePressed;
 
   @override
   Widget build(BuildContext context) {
@@ -120,14 +122,15 @@ class ItemPostView extends BaseWidget {
   Widget _buildThirdRow() {
     return Row(
       children: [
-        ItemFavoriteAction(
-          numberOfLikes: postEntity.numberOfLikes,
-          isFavorite: postEntity.isLikedByCurrentUser,
-          postId: postEntity.postID,
+        ItemLikeAction(
+          entity: postEntity,
+          onLikePressed: onLikePressed,
+        ),
+        const SizedBox(
+          width: 16,
         ),
         ItemCommentAction(
-          numberOfComments: postEntity.numberOfComments.toString(),
-          postId: postEntity.postID,
+          entity: postEntity,
         ),
       ],
     );

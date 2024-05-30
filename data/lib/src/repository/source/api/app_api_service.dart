@@ -12,6 +12,7 @@ import '../../../lookups/models/remote_skill_model.dart';
 import '../../../posts/models/remote_comment_model.dart';
 import '../../../posts/models/remote_like_model.dart';
 import '../../../posts/models/remote_post_model.dart';
+import '../../../profile/models/remote_notification_preference_model.dart';
 import '../../../profile/models/remote_profile_model.dart';
 import '../../../recognitions/models/remote_recognition_type_model.dart';
 import '../../../recognitions/models/remote_recognitions_model.dart';
@@ -466,15 +467,17 @@ class AppApiService {
     return _authAppServerApiClient.request(
       method: RestMethod.post,
       path: '/Profile/updateAppNotificationPreference',
-      body: {'isEnabled': isEnabled},
+      queryParameters: {'isEnabled': isEnabled},
     );
   }
 
-  Future<DataResponse<bool>?> getAppNotificationPreferenceAsync() async {
+  Future<DataResponse<RemoteNotificationPreferenceModel>?>
+      getNotificationPreference() async {
     return _authAppServerApiClient.request(
-      method: RestMethod.post,
-      path: '/Profile/getAppNotificationPreference',
-    );
+        method: RestMethod.post,
+        path: '/Profile/getNotificationPreference',
+        decoder: (json) => RemoteNotificationPreferenceModel.fromJson(
+            json as Map<String, dynamic>));
   }
 
   Future<DataResponse<Object>?> createPost(

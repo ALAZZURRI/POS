@@ -95,7 +95,9 @@ class EditInterrestsListBloc
         await _manageUserInterestsUseCase.execute(ManageUserInterestsInput(
             interestsIds:
                 state.selectdInterests.map((e) => e.interestId).toList()));
-        await navigator.pop();
+                
+        await navigator.pop<bool>(result: true);
+        
       },
       handleError: true,
       doOnError: (e) async {

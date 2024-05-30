@@ -4,15 +4,18 @@ import 'package:domain/domain.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../../data.dart';
+import '../../../repository/source/api/mapper/notification_preference_data_mapper.dart';
 import '../../../repository/source/api/mapper/profile_data_mapper.dart';
 
 @LazySingleton(as: ProfileRemoteDataSource)
 class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
-  ProfileRemoteDataSourceImpl(this._appApiService, this._profileDataMapper);
+  ProfileRemoteDataSourceImpl(this._appApiService, this._profileDataMapper,
+      this._notificationPreferenceDataMapper);
 
   final AppApiService _appApiService;
 
   final ProfileDataMapper _profileDataMapper;
+  final NotificationPreferenceDataMapper _notificationPreferenceDataMapper;
 
   @override
   FutureOr<ProfileEntity?> getProfileById(
@@ -44,15 +47,16 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
   }
 
   @override
-  FutureOr<bool> getAppNotificationPreferenceAsync() async {
-    final result = await _appApiService.getAppNotificationPreferenceAsync();
-    return result!.data!;
+  FutureOr<NotificationPreferenceEntity> getNotificationPreference() async {
+    final result = await _appApiService.getNotificationPreference();
+    return _notificationPreferenceDataMapper.mapToEntity(result?.data!);
   }
 
   @override
-  FutureOr<Object?> updateAppNotificationPreferenceAsync(
+  FutureOr<Object?> updateAppNotificationPreferencec(
       {required bool isEnabled}) async {
-      final result = await _appApiService.updateAppNotificationPreference(isEnabled:isEnabled);
+    final result = await _appApiService.updateAppNotificationPreference(
+        isEnabled: isEnabled);
     return result;
   }
 }
@@ -72,8 +76,7 @@ abstract class ProfileRemoteDataSource {
 
   FutureOr<Object?> manageUserInterest({required List<String> interestsIds});
 
-  FutureOr<Object?> updateAppNotificationPreferenceAsync(
-      {required bool isEnabled});
+  FutureOr<Object?> updateAppNotificationPreferencec({required bool isEnabled});
 
-  FutureOr<bool> getAppNotificationPreferenceAsync();
+  FutureOr<NotificationPreferenceEntity> getNotificationPreference();
 }

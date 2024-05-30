@@ -13,8 +13,8 @@ abstract class ProfileRepository {
 
   FutureOr<Object?> manageUserInterest({required List<String> interestsIds});
 
-  FutureOr<Object?> updateAppNotificationPreferenceAsync(
+  FutureOr<Object?> updateAppNotificationPreference(
       {required bool isEnabled});
 
-  FutureOr<bool?> getAppNotificationPreferenceAsync();
+  FutureOr<NotificationPreferenceEntity?> getNotificationPreference();
 }

@@ -54,7 +54,12 @@ class EditProfileForm extends BaseWidget {
               title: S.current.interests_label,
               isEditMode: false,
               callback: () {
-                navigator.push(AppRouteInfo.editInterests(profile.interests));
+        
+                final result =  awakt navigator
+                    .push(AppRouteInfo.editInterests(profile.interests)).;
+
+
+                print('============${  result}');
               },
             ),
             CustomSpace(

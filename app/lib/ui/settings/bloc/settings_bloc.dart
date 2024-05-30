@@ -52,10 +52,11 @@ class SettingsBloc extends BaseBloc<SettingsEvent, SettingsState> {
         final output = await _getAppNotificationPreferenceUseCase
             .execute(const GetAppNotificationPreferenceInput());
 
-        emit(state.copyWith(isNotificationEnabled: output.isEnabled));
+        emit(state.copyWith(
+            notificationPreferenceEntity: output.notificationPreferenceEntity));
       },
       doOnError: (e) async {
-        emit(state.copyWith(exception: e, isNotificationEnabled: true));
+        emit(state.copyWith(exception: e));
       },
       doOnSubscribe: doOnSubscribe,
       doOnSuccessOrError: doOnSuccessOrError,
@@ -66,7 +67,10 @@ class SettingsBloc extends BaseBloc<SettingsEvent, SettingsState> {
 
   Future<void> _onNotificationSwitchChanged(
       NotificationSwitchChanged event, Emitter<SettingsState> emit) async {
-    emit(state.copyWith(isNotificationEnabled: event.isEnabled));
+    emit(state.copyWith(
+        notificationPreferenceEntity: state.notificationPreferenceEntity
+            .copyWith(appNotificationPreference: event.isEnabled)));
+
     await _updateAppNotificationPreferenceUseCase.execute(
         UpdateAppNotificationPreferenceInput(isEnabled: event.isEnabled));
   }

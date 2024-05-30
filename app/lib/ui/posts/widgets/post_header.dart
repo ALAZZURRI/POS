@@ -2,7 +2,6 @@ import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:shared/shared.dart';
 
-import '../../../app.dart';
 import '../../../utils/app_theme.dart';
 
 class PostHeader extends StatelessWidget {
@@ -85,17 +84,17 @@ class PostHeader extends StatelessWidget {
                 ),
 
                 // Third Row
-                Row(
+                const Row(
                   children: [
-                    ItemFavoriteAction(
-                      numberOfLikes: entity.numberOfLikes,
-                      isFavorite: false,
-                      postId: entity.postID,
-                    ),
-                    ItemCommentAction(
-                      numberOfComments: entity.numberOfLikes.toString(),
-                      postId:entity.postID,
-                    ),
+                    // ItemFavoriteAction(
+                    //   numberOfLikes: entity.numberOfLikes,
+                    //   isFavorite: false,
+                    //   postId: entity.postID,
+                    // ),
+                    // ItemCommentAction(
+                    //   numberOfComments: entity.numberOfLikes.toString(),
+                    //   postId:entity.postID,
+                    // ),
                   ],
                 ),
               ],

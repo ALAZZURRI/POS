@@ -115,6 +115,7 @@ class CommentsBloc extends BaseBloc<CommentsEvent, CommentsState> {
         add(CommentsPageInitiated(postId: event.postId));
       },
       handleError: true,
+      handleLoading: false,
       doOnError: (e) async {
         emit(state.copyWith(exception: e));
       },

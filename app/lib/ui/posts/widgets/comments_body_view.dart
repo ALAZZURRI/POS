@@ -107,6 +107,10 @@ class _CommentsBodyViewState
                     const SizedBox(width: 8.0),
                     Expanded(
                       child: TextField(
+                        onChanged: (value) {
+                          bloc.add(CommentContentTextFieldChanged(
+                              commentContent: value));
+                        },
                         controller: commentController,
                         decoration: InputDecoration(
                           hintText: S.current.write_comment_hint,

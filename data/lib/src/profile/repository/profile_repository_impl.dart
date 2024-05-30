@@ -47,17 +47,16 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   @override
-  FutureOr<bool?> getAppNotificationPreferenceAsync() async {
-    final response =
-        await _profileRemoteDataSource.getAppNotificationPreferenceAsync();
+  FutureOr<NotificationPreferenceEntity?> getNotificationPreference() async {
+    final response = await _profileRemoteDataSource.getNotificationPreference();
     return response;
   }
 
   @override
-  FutureOr<Object?> updateAppNotificationPreferenceAsync(
+  FutureOr<Object?> updateAppNotificationPreference(
       {required bool isEnabled}) async {
     final response = await _profileRemoteDataSource
-        .updateAppNotificationPreferenceAsync(isEnabled: isEnabled);
+        .updateAppNotificationPreferencec(isEnabled: isEnabled);
     return response;
   }
 }

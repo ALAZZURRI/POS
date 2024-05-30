@@ -1,13 +1,12 @@
+import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app.dart';
 
 class ItemCommentAction extends StatelessWidget {
-  final String postId;
-  final String numberOfComments;
+  final PostEntity entity;
 
-  const ItemCommentAction(
-      {required this.postId, required this.numberOfComments, super.key});
+  const ItemCommentAction({required this.entity, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +23,13 @@ class ItemCommentAction extends StatelessWidget {
                   return FractionallySizedBox(
                     heightFactor: 0.9,
                     child: CommentsBodyView(
-                      postId: postId,
+                      postId: entity.postID,
                     ),
                   );
                 });
           },
         ),
-        Text(numberOfComments),
+        Text('${entity.numberOfComments}'),
       ],
     );
   }

@@ -24,8 +24,7 @@ class _SettingsBodyState extends BasePageState<SettingsBodyView, SettingsBloc> {
   @override
   Widget buildPage(BuildContext context) {
     return BlocBuilder<SettingsBloc, SettingsState>(
-        buildWhen: (previous, current) =>
-            previous.isNotificationEnabled != current.isNotificationEnabled,
+        buildWhen: (previous, current) => true,
         builder: (context, state) {
           return Column(
             mainAxisSize: MainAxisSize.max,
@@ -57,7 +56,8 @@ class _SettingsBodyState extends BasePageState<SettingsBodyView, SettingsBloc> {
                             context.read<SettingsBloc>().add(
                                 NotificationSwitchChanged(isEnabled: value));
                           },
-                          initialValue: state.isNotificationEnabled,
+                          initialValue: state.notificationPreferenceEntity
+                              .appNotificationPreference,
                           leading: const Icon(Icons.notifications),
                           title: Text(S.current.push_notification_label),
                         ),

@@ -5,7 +5,7 @@ import '../../../domain.dart';
 import '../../base/usecase/future/base_future_use_case.dart';
 import '../../base/usecase/io/base_input.dart';
 
-part 'get_app_notification_preference_use_case.freezed.dart';
+part 'get_notification_preference_use_case.freezed.dart';
 
 @Injectable()
 class GetAppNotificationPreferenceUseCase extends BaseFutureUseCase<
@@ -18,9 +18,8 @@ class GetAppNotificationPreferenceUseCase extends BaseFutureUseCase<
   @override
   Future<GetAppNotificationPreferenceOutput> buildUseCase(
       GetAppNotificationPreferenceInput input) async {
-    final isEnabled = await _repository.getAppNotificationPreferenceAsync();
-
-    return GetAppNotificationPreferenceOutput(isEnabled ?? false);
+    final result = await _repository.getNotificationPreference();
+    return GetAppNotificationPreferenceOutput(result!);
   }
 }
 
@@ -36,6 +35,7 @@ class GetAppNotificationPreferenceOutput extends BaseOutput
     with _$GetAppNotificationPreferenceOutput {
   const GetAppNotificationPreferenceOutput._();
 
-  const factory GetAppNotificationPreferenceOutput(bool isEnabled) =
+  const factory GetAppNotificationPreferenceOutput(
+          NotificationPreferenceEntity notificationPreferenceEntity) =
       _GetAppNotificationPreferenceOutput;
 }

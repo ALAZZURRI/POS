@@ -18,7 +18,7 @@ class UpdateAppNotificationPreferenceUseCase
   @override
   Future<UpdateAppNotificationPreferenceOutput> buildUseCase(
       UpdateAppNotificationPreferenceInput input) async {
-    await _repository.updateAppNotificationPreferenceAsync(isEnabled:input.isEnabled);
+    await _repository.updateAppNotificationPreference(isEnabled:input.isEnabled);
 
     return const UpdateAppNotificationPreferenceOutput();
   }

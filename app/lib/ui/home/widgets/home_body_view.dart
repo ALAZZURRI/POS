@@ -3,10 +3,9 @@ import 'dart:async';
 import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
 
 import '../../../app.dart';
-import '../../../common_view/base_widget.dart';
-import '../../../common_view/common_scaffold.dart';
 import '../../../common_view/empty_widget.dart';
 import '../../../common_view/list_view_loader.dart';
 import '../../../common_view/paged_view/common_paged_sliver_list.dart';
@@ -14,70 +13,114 @@ import '../../../common_view/paged_view/controller/common_paging_controller.dart
 import '../../../utils/app_style.dart';
 import '../../posts/widgets/item_post_view.dart';
 
-class HomeBodyView extends BaseWidget {
-  HomeBodyView({required this.bloc, required this.pagingController, super.key});
-  final HomeBloc bloc;
-  final CommonPagingController<PostEntity> pagingController;
+class HomeBodyView extends StatefulWidget {
+  const HomeBodyView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return CommonScaffold(
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          navigator.push(const AppRouteInfo.createPost());
-        },
-        backgroundColor: AppColors.defaultAppColor.primaryColor,
-        foregroundColor: AppColors.white,
-        child: const Icon(Icons.add),
-      ),
-      backgroundColor: AppColors.white,
-      body: BlocBuilder<HomeBloc, HomeState>(
-        buildWhen: (previous, current) =>
-            previous.posts != current.posts ||
-            previous.isShimmerLoading != current.isShimmerLoading ||
-            previous.showEmpty != current.showEmpty,
-        builder: (context, state) {
-          return RefreshIndicator(
-            onRefresh: () {
-              final completer = Completer<void>();
-              bloc.add(HomeContentPageRefreshed(completer: completer));
-              return completer.future;
-            },
-            child: state.isShimmerLoading
-                ? const ListViewLoader()
-                : (state.showEmpty
-                    ? SingleChildScrollView(
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        child: SizedBox(
-                          height: MediaQuery.of(context).size.height -
-                              kToolbarHeight,
-                          child: const Center(
-                            child: EmptyWidget(
-                              message: 'No content available',
-                              icon: Icons.event,
-                            ),
+  State<StatefulWidget> createState() {
+    return _HomeBodyViewState();
+  }
+}
+
+class _HomeBodyViewState extends BasePageState<HomeBodyView, HomeBloc> {
+  late final _pagingController = CommonPagingController<PostEntity>()
+    ..disposeBy(disposeBag);
+
+  @override
+  void initState() {
+    super.initState();
+    bloc.add(const HomeContentPageInitiated());
+    _pagingController.listen(
+      onLoadMore: () => bloc.add(const PostsLoadMore()),
+    );
+  }
+
+  @override
+  Widget buildPageListeners({required Widget child}) {
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<HomeBloc, HomeState>(
+          listenWhen: (previous, current) => previous.posts != current.posts,
+          listener: (context, state) {
+            _pagingController.appendLoadMoreOutput(state.posts);
+          },
+        ),
+        BlocListener<HomeBloc, HomeState>(
+          listenWhen: (previous, current) =>
+              previous.loadHomeException != current.loadHomeException,
+          listener: (context, state) {
+            _pagingController.error = state.loadHomeException;
+          },
+        ),
+      ],
+      child: child,
+    );
+  }
+
+  @override
+  Widget buildPage(BuildContext context) {
+    return BlocBuilder<HomeBloc, HomeState>(
+      buildWhen: (previous, current) =>
+          previous.posts != current.posts ||
+          previous.isShimmerLoading != current.isShimmerLoading ||
+          previous.showEmpty != current.showEmpty,
+      builder: (context, state) {
+        return RefreshIndicator(
+          onRefresh: () {
+            final completer = Completer<void>();
+            bloc.add(HomeContentPageRefreshed(completer: completer));
+            return completer.future;
+          },
+          child: state.isShimmerLoading
+              ? const ListViewLoader()
+              : (state.showEmpty
+                  ? SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      child: SizedBox(
+                        height:
+                            MediaQuery.of(context).size.height - kToolbarHeight,
+                        child: const Center(
+                          child: EmptyWidget(
+                            message: 'No content available',
+                            icon: Icons.event,
                           ),
                         ),
-                      )
-                    : CustomScrollView(
-                        physics: const BouncingScrollPhysics(),
-                        slivers: <Widget>[
-                          HomeSliverAppBar(),
-                          SliverToBoxAdapter(
-                            child: buildSliverToBoxAdapter(
-                                context, state.upComingEvents),
+                      ),
+                    )
+                  : CustomScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      slivers: <Widget>[
+                        HomeSliverAppBar(),
+                        SliverToBoxAdapter(
+                          child: buildSliverToBoxAdapter(
+                              context, state.upComingEvents),
+                        ),
+                        CommonPagedSliverList<PostEntity>(
+                          pagingController: _pagingController,
+                          itemBuilder: (context, item, index) => ItemPostView(
+                            postEntity: item,
+                            onLikePressed: () {
+                              var numberOfLikes = 0;
+                              if (!item.isLikedByCurrentUser) {
+                                numberOfLikes = item.numberOfLikes + 1;
+                              } else {
+                                numberOfLikes = item.numberOfLikes - 1;
+                              }
+                              _pagingController.updateItemAt(
+                                  index,
+                                  item.copyWith(
+                                      isLikedByCurrentUser:
+                                          !item.isLikedByCurrentUser,
+                                      numberOfLikes: numberOfLikes));
+                              bloc.add(AddLikeButtonHomePressed(
+                                  postId: item.postID));
+                            },
                           ),
-                          CommonPagedSliverList<PostEntity>(
-                            pagingController: pagingController,
-                            itemBuilder: (context, item, index) => ItemPostView(
-                              postEntity: item,
-                            ),
-                          ),
-                        ],
-                      )),
-          );
-        },
-      ),
+                        ),
+                      ],
+                    )),
+        );
+      },
     );
   }
 
@@ -108,7 +151,7 @@ class HomeBodyView extends BaseWidget {
               ],
             ),
             SizedBox(height: Dimens.d8.responsive()),
-            buildEventsList(upComingEvents),
+            _buildEventsList(upComingEvents),
             SizedBox(height: Dimens.d32.responsive()),
           ],
         ),
@@ -116,7 +159,7 @@ class HomeBodyView extends BaseWidget {
     );
   }
 
-  SizedBox buildEventsList(List<EventEntity> upComingEvents) {
+  SizedBox _buildEventsList(List<EventEntity> upComingEvents) {
     return SizedBox(
       height: Dimens.d332.responsive(),
       child: ListView.builder(

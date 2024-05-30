@@ -10,7 +10,7 @@ import '../../../../common_view/common_app_bar.dart';
 import '../../../../common_view/common_scaffold.dart';
 import '../../../../common_view/list_view_loader.dart';
 
-@RoutePage()
+@RoutePage<bool>()
 class EditInterrestsScreen extends StatefulWidget {
   const EditInterrestsScreen({required this.interrests, super.key});
 
@@ -67,7 +67,9 @@ class _EditInterrestsScreenState
                     IconButton(
                       icon: const Icon(Icons.done),
                       onPressed: () {
-                        bloc.add(const ManageUserInterrestsButtonPressed());
+                        navigator.pop<bool>(result: true);
+
+                        // bloc.add(const ManageUserInterrestsButtonPressed());
                       },
                     )
                   ]

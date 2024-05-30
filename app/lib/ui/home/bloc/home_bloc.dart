@@ -76,11 +76,11 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       AddLikeButtonHomePressed event, Emitter<HomeState> emit) {
     return runBlocCatching(
       action: () async {
-        emit(state.copyWith(isShimmerLoading: true));
+        emit(state.copyWith(isShimmerLoading: false));
         await _addLikeUseCase.execute(AddLikeInput(postId: event.postId));
-        add(const HomeContentPageInitiated());
       },
       handleError: false,
+      handleLoading: false,
       doOnError: (e) async {
         emit(state.copyWith(loadHomeException: e));
       },

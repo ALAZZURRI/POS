@@ -52,7 +52,7 @@ class PostsRepositoryImpl implements PostsRepository {
       required String content,
       }) async {
     final response = await _postsRemoteDataSource.addComment(
-        postId: postId, content: postId);
+        postId: postId, content: content);
     return response;
   }
 

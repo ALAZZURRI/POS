@@ -107,6 +107,9 @@ class _MyPostsListBodyViewState
               loadingWidget: const LoadingItem(),
               child: ItemPostView(
                 postEntity: post,
+                onLikePressed: (){
+                  // bloc.add()
+                },
               ),
             ),
           );
