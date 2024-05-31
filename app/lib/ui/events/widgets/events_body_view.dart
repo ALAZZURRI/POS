@@ -105,9 +105,13 @@ class _EventsBodyViewState
                 eventEntity: event,
                 onEnrollCallback: (event) {
                   if (event.isEnroledEvent) {
+                    _pagingController.updateItemAt(
+                        index, event.copyWith(isEnroledEvent: false));
                     bloc.add(
                         LeaveFromEventButtonPressed(eventId: event.eventId));
                   } else {
+                    _pagingController.updateItemAt(
+                        index, event.copyWith(isEnroledEvent: true));
                     bloc.add(EnrollEventButtonPressed(eventId: event.eventId));
                   }
                 },

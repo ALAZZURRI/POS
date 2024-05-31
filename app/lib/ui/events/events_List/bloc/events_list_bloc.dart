@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:domain/domain.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:shared/shared.dart';
 
 import '../../../../app.dart';
 
@@ -65,38 +66,17 @@ class EventsListBloc extends BaseBloc<EventsListEvent, EventsListState> {
       action: () async {
         await _enrollEventUseCase
             .execute(EnrollEventInput(eventId: event.eventId));
-
-        emit(state.copyWith(isShimmerLoading: false));
-
-        final post = state.events.data
-            .firstWhere((element) => element.eventId == event.eventId);
-
-        // Create a new updated post
-        final updatedPost = post.copyWith(
-            isEnroledEvent: true); // Assuming `likes` is the field to update
-
-        // Create a new list with the updated post
-        final updatedPosts = state.events.data.map((element) {
-          return element.eventId == event.eventId ? updatedPost : element;
-        }).toList();
-        
-        // Emit the new state with the updated posts list
-        emit(state.copyWith(
-            events: LoadMoreOutput(
-                data:
-                    updatedPosts))); // Assuming `Data` is the wrapper class for posts
-
-        // await navigator.showDialog(
-        //   AppPopupInfo.successDialog(
-        //     title: S.current.event_enrolled_title,
-        //     message: S.current.event_enrolled_desc,
-        //     onPositiveButtonPressed: Func0(() async {
-        //       await navigator.pop();
-        //       add(const EventsListPageInitiated());
-        //     }),
-        //     onNeutralButtonPressed: Func0(() async {}),
-        //   ),
-        // );
+        await navigator.showDialog(
+          AppPopupInfo.successDialog(
+            title: S.current.event_enrolled_title,
+            message: S.current.event_enrolled_desc,
+            onPositiveButtonPressed: Func0(() async {
+              await navigator.pop();
+              add(const EventsListPageInitiated());
+            }),
+            onNeutralButtonPressed: Func0(() async {}),
+          ),
+        );
       },
       handleError: true,
       doOnError: (e) async {

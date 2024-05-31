@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../../base/bloc/base_bloc_event.dart';
 
@@ -25,13 +26,18 @@ class EditAboutTextFieldChanged extends EditCommunityEvent
 }
 
 @freezed
-class EditImageFileChanged extends EditCommunityEvent
-    with _$EditImageFileChanged {
-  const factory EditImageFileChanged({
-    required Object imageFile,
-  }) = _EditImageFileChanged;
+class EditCoverImageFileChanged extends EditCommunityEvent with _$EditCoverImageFileChanged {
+  const factory EditCoverImageFileChanged({
+    required XFile imageFile,
+  }) = _EditCoverImageFileChanged;
 }
 
+@freezed
+class EditLogoImageFileChanged extends EditCommunityEvent with _$EditLogoImageFileChanged {
+  const factory EditLogoImageFileChanged({
+    required XFile imageFile,
+  }) = _EditLogoImageFileChanged;
+}
 @freezed
 class EditCommunityButtonPressed extends EditCommunityEvent
     with _$EditCommunityButtonPressed {

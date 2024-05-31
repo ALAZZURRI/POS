@@ -401,15 +401,18 @@ class AppApiService {
   Future<DataResponse<Object>?> createCommunity(
       {required String title,
       required String about,
-      required File image}) async {
+      required File coverImage,
+      required File logoImage}) async {
     return _authAppServerApiClient.request(
         method: RestMethod.post,
         path: '/Communities/createCommunity',
         body: FormData.fromMap({
           'Title': title,
           'About': about,
-          'CoverImage': await MultipartFile.fromFile(image.path,
-              filename: image.path.split('/').last),
+          'CoverImage': await MultipartFile.fromFile(coverImage.path,
+              filename: coverImage.path.split('/').last),
+          'LogoImage': await MultipartFile.fromFile(logoImage.path,
+              filename: logoImage.path.split('/').last),
         }));
   }
 
@@ -417,14 +420,18 @@ class AppApiService {
       {required String id,
       required String title,
       required String about,
-      required Object image}) async {
+      required File coverImage,
+      required File logoImage}) async {
     return _authAppServerApiClient.request(
         method: RestMethod.put,
         path: '/Communities/editCommunity/${id}',
         body: FormData.fromMap({
           'Title': title,
           'About': about,
-          'CoverImage': image,
+          'CoverImage': await MultipartFile.fromFile(coverImage.path,
+              filename: coverImage.path.split('/').last),
+          'LogoImage': await MultipartFile.fromFile(logoImage.path,
+              filename: logoImage.path.split('/').last),
         }));
   }
 

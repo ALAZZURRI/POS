@@ -69,7 +69,7 @@ class _CommunityDetailsBodyViewState
             ]
           : [],
       coverImageUrl:
-          '${UrlConstants.imageBaseUrl}${widget.communityEntity.coverImageUrl}',
+          '${UrlConstants.imageBaseUrl}${widget.communityEntity.coverImageName}',
     );
   }
 
@@ -106,7 +106,7 @@ class _CommunityDetailsBodyViewState
 
   Widget _buildMembersList() {
     return CustomSliverGrid(
-    size:  widget.communityEntity.communityMembers.length,
+      size: widget.communityEntity.communityMembers.length,
       onTap: (int index) {},
       builder: (int index) {
         final item = widget.communityEntity.communityMembers[index];

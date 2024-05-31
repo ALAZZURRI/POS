@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
@@ -21,7 +23,8 @@ class EditCommunityUseCase
         id: input.id,
         title: input.title,
         about: input.about,
-        image: input.coverImage);
+        coverImage: input.coverImage,
+        logoImage: input.logoImage);
 
     return const EditCommunityOutput();
   }
@@ -33,7 +36,8 @@ class EditCommunityInput extends BaseInput with _$EditCommunityInput {
     required String id,
     required String title,
     required String about,
-    required Object coverImage,
+    required File coverImage,
+    required File logoImage,
   }) = _EditCommunityInput;
 }
 

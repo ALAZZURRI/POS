@@ -33,13 +33,15 @@ abstract class CommunitiesRepository {
   FutureOr<Object?> createCommunity(
       {required String title,
       required String about,
-      required File coverImage});
+      required File coverImage,
+      required File logoImage});
 
   FutureOr<Object?> editCommunity(
       {required String id,
       required String title,
       required String about,
-      required Object image});
+      required File coverImage,
+      required File logoImage});
 
   FutureOr<Object?> sendJoinRequestCommunity({
     required String communityId,

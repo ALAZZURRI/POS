@@ -25,10 +25,13 @@ class CommunitiesDataMapper
       isOwnerCommunity:
           data?.isOwnerCommunity ?? CommunityEntity.defaultIsOwnerCommunity,
       isJoined: data?.isJoined ?? CommunityEntity.defaultisJoined,
-      coverImageUrl:
-          data?.coverImageUrl ?? CommunityEntity.defaultCoverImageUrl,
+      isSendRequest: data?.isJoined ?? CommunityEntity.defaultisJoined,
+      coverImageName:
+          data?.coverImageName ?? CommunityEntity.defaultCoverImageName,
+      logoImageName:
+          data?.logoImageName ?? CommunityEntity.defaultCoverImageName,
       communityMembers:
-          _communityMembersDataMapper.mapToListEntity(data?.communityMemebers ),
+          _communityMembersDataMapper.mapToListEntity(data?.communityMemebers),
     );
   }
 }

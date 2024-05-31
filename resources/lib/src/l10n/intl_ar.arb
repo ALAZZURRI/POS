@@ -116,6 +116,8 @@
   "my_communities_label": "مجتمعاتي",
   "communities_requests_label": "طلبات الانضمام للمجتمعات",
   "communities_invitations_label": "دعوات المجتمعات",
+  "invitations_empty_title_label": " توجد طلبات متاحة",
+  "my_communities_my_requests_empty_title_label": "طلبات غير متوفرة ",
   "communities_empty_title_label": "لا توجد مجتمعات متاحة. أنشئ مجتمعًا جديدًا للبدء!",
   "approval_label": "الموافقة",
   "rejcect_label": "الرفض",
@@ -189,6 +191,10 @@
   "invalidPhoneNumber": "رقم هاتف غير صالح",
   "invalidDateTime": "تاريخ ووقت غير صالحين",
   "passwordsAreNotMatch": "كلمات المرور غير متطابقة",
+  "emptyLogoImageCommunity": "يجب اختيار صورة شعار المجموعة",
+  "emptyCoverImageCommunity": "يجب اختيار صورة غلاف المجموعة ",
+  "emptyTitleCommunity": "اسم مجموعة فارغ",
+  "emptyAboutCommunity": "وصف المجموعة فارغ",
   "info": "Info",
   "themeDark": "Dark",
   "themeLight": "Light",
@@ -211,6 +217,17 @@
   "message":"الرسالة",
   "comments_empty_title_label":"لا توجد تعليقات حالياً",
   "likes_empty_title_label":"لا توجد إعجابات حالياً",
-  "likes_label":"الإعجابات"
+  "likes_label":"الإعجابات",
+  "create_community_sucess_title":"تم انشاء المجوعة",
+  "create_community_sucess_desc": "تهانينا! لقد أنشأت مجموعتك بنجاح. يمكنك الآن مشاركة ما تريد مع فريقك",
+  "edit_community_sucess_title": "تعديل المجموعة",
+  "edit_community_sucess_desc": "تم تحديث مجتمعك بنجاح",
+  "delete_community_confirm_title": "حذف المجموعة",
+  "delete_community_confirm_desc": "هل أنت متأكد أنك تريد حذف مجموعتك ؟",
+  "send_request_sucess_title": "تم إرسال طلبك!",
+  "send_request_sucess_desc": "تم إرسال طلبك بنجاح. تابع حالة الطلب في ملفك الشخصي",
+  "change_state_request_sucess_title": "تم تحديث حالة الطلب بنجاح ",
+  "leave_from_community_sucess_title": "تم مغادر المجموعة",
+  "remove_member_from_community_sucess_title":  "تم حذف المستخدم من المجموعة"
 
 }

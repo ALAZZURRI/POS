@@ -8,7 +8,6 @@ import 'di.config.dart';
 abstract class ServiceModule {
   @preResolve
   Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
-
 }
 
 final GetIt getIt = GetIt.instance;

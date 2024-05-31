@@ -25,10 +25,10 @@ class CreateOrEditCommunityForm extends StatelessWidget {
               children: [
                 BlocBuilder<CreateCommunityBloc, CreateCommunityState>(
                   builder: (context, state) {
-                    if (state.image?.path != null) {
+                    if (state.logoImage?.path != null) {
                       return CustomNetworkImage(
                         shape: ImageShape.Circle,
-                        filePath: state.image!.path,
+                        filePath: state.logoImage!.path,
                         source: Source.Local,
                         width: 100,
                         height: 100,
@@ -40,21 +40,23 @@ class CreateOrEditCommunityForm extends StatelessWidget {
                         source: Source.Local,
                         width: 100,
                         height: 100,
-                      ); // Or any other widget you prefer
+                      ); 
                     }
                   },
                 ),
                 InkWell(
                   onTap: () async {
-                    final imagePicker = ImagePicker();
-                    final pickedImage = await imagePicker.pickImage(
-                        source: ImageSource.gallery);
+                        // await navigator.pop<bool>(
+                        // result: true, useRootNavigator: true);
+                    // final imagePicker = ImagePicker();
+                    // final pickedImage = await imagePicker.pickImage(
+                    //     source: ImageSource.gallery);
 
-                    if (pickedImage != null) {
-                      context
-                          .read<CreateCommunityBloc>()
-                          .add(ImageFileChanged(imageFile: pickedImage));
-                    }
+                    // if (pickedImage != null) {
+                    //   context
+                    //       .read<CreateCommunityBloc>()
+                    //       .add(LogoImageFileChangedCreateCommunity(imageFile: pickedImage));
+                    // }
                   },
                   child: Container(
                     width: 32.0,
@@ -90,8 +92,8 @@ class CreateOrEditCommunityForm extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: MyTextFormField(
-                hintText: S.current.name_community_hint,
-                lable: S.current.name_label,
+                hintText: S.current.about_community_hint,
+                lable: S.current.about_community_label,
                 keyboardType: TextInputType.name,
                 onChanged: (value) {
                   context
@@ -107,10 +109,10 @@ class CreateOrEditCommunityForm extends StatelessWidget {
             ),
             BlocBuilder<CreateCommunityBloc, CreateCommunityState>(
               builder: (context, state) {
-                if (state.image?.path != null) {
+                if (state.coverImage?.path != null) {
                   return CustomNetworkImage(
                     shape: ImageShape.Circle,
-                    filePath: state.image!.path,
+                    filePath: state.coverImage!.path,
                     source: Source.Local,
                     width: 100,
                     height: 100,
@@ -125,7 +127,7 @@ class CreateOrEditCommunityForm extends StatelessWidget {
                       if (pickedImage != null) {
                         context
                             .read<CreateCommunityBloc>()
-                            .add(ImageFileChanged(imageFile: pickedImage));
+                            .add(CoverImageFileChangedCreateCommunity(imageFile: pickedImage));
                       }
                     },
                     child: const UploadImageView(

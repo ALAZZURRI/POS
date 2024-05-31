@@ -121,23 +121,34 @@ class CommunitiesRemoteDataSourceImpl implements CommunitiesRemoteDataSource {
   }
 
   @override
-  FutureOr<Object?> createCommunity(
-      {required String title,
-      required String about,
-      required File coverImage}) async {
+  FutureOr<Object?> createCommunity({
+    required String title,
+    required String about,
+    required File coverImage,
+    required File logoImage,
+  }) async {
     final result = await _appApiService.createCommunity(
-        title: title, about: about, image: coverImage);
+        title: title,
+        about: about,
+        logoImage: logoImage,
+        coverImage: coverImage);
     return result?.data;
   }
 
   @override
-  FutureOr<Object?> editCommunity(
-      {required String id,
-      required String title,
-      required String about,
-      required Object image}) async {
+  FutureOr<Object?> editCommunity({
+    required String id,
+    required String title,
+    required String about,
+    required File coverImage,
+    required File logoImage,
+  }) async {
     final result = await _appApiService.editCommunity(
-        id: id, title: title, about: about, image: image);
+        id: id,
+        title: title,
+        about: about,
+        logoImage: logoImage,
+        coverImage: coverImage);
     return result?.data;
   }
 }
@@ -166,16 +177,20 @@ abstract class CommunitiesRemoteDataSource {
   Future<PagedList<RequestsCommunityEntity>> getMyRequestsCommunity(
       {required int page, required int? limit, required String userId});
 
-  FutureOr<Object?> createCommunity(
-      {required String title,
-      required String about,
-      required File coverImage});
+  FutureOr<Object?> createCommunity({
+    required String title,
+    required String about,
+    required File coverImage,
+    required File logoImage,
+  });
 
-  FutureOr<Object?> editCommunity(
-      {required String id,
-      required String title,
-      required String about,
-      required Object image});
+  FutureOr<Object?> editCommunity({
+    required String id,
+    required String title,
+    required String about,
+    required File coverImage,
+    required File logoImage,
+  });
 
   FutureOr<Object?> sendJoinRequestCommunity({
     required String communityId,

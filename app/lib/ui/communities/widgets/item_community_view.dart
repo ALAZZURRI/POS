@@ -54,7 +54,7 @@ class ItemCommunityView extends BaseWidget {
             source: Source.Network,
             height: Dimens.d100.responsive(),
             width: Dimens.d100.responsive(),
-            url: '${UrlConstants.imageBaseUrl}${communityEntity.coverImageUrl}',
+            url: '${UrlConstants.imageBaseUrl}${communityEntity.logoImageName}',
             shape: ImageShape.Box,
           ),
         ));

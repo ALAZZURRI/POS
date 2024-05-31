@@ -26,10 +26,17 @@ class AboutTextFieldChanged extends CreateCommunityEvent
 }
 
 @freezed
-class ImageFileChanged extends CreateCommunityEvent with _$ImageFileChanged {
-  const factory ImageFileChanged({
+class CoverImageFileChangedCreateCommunity extends CreateCommunityEvent with _$CoverImageFileChangedCreateCommunity {
+  const factory CoverImageFileChangedCreateCommunity({
     required XFile imageFile,
-  }) = _ImageFileChanged;
+  }) = _CoverImageFileChangedCreateCommunity;
+}
+
+@freezed
+class LogoImageFileChangedCreateCommunity extends CreateCommunityEvent with _$LogoImageFileChangedCreateCommunity {
+  const factory LogoImageFileChangedCreateCommunity({
+    required XFile imageFile,
+  }) = _LogoImageFileChangedCreateCommunity;
 }
 
 @freezed

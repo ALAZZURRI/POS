@@ -41,6 +41,14 @@ class ExceptionMessageMapper {
             S.current.passwordsAreNotMatch,
           ValidationExceptionKind.emptyCommentContent => S.current.invalidEmail,
           ValidationExceptionKind.emptyPassword => S.current.invalidPassword,
+          ValidationExceptionKind.emptyTitleCommunity =>
+            S.current.emptyTitleCommunity,
+          ValidationExceptionKind.emptyAboutCommunity =>
+            S.current.emptyAboutCommunity,
+          ValidationExceptionKind.emptyLogoImageCommunity =>
+            S.current.emptyLogoImageCommunity,
+          ValidationExceptionKind.emptyCoverImageCommunity =>
+            S.current.emptyCoverImageCommunity,
         },
       AppExceptionType.remoteConfig => S.current.unknownException('UE-100'),
     };

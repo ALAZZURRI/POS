@@ -161,7 +161,31 @@ class AppPopupInfoMapper extends BasePopupInfoMapper {
               ),
             ),
         requestActionsBottmSheet: (onApprovalPressed, onRejectPressed) =>
-            Container(),
+            Container(
+              padding: EdgeInsets.all(Dimens.d16.responsive()),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  buildBottomSheetItem(
+                      icon: Icons.done,
+                      label: S.current.approval_label,
+                      color: Colors.green,
+                      onTap: () {
+                        navigator.pop();
+                        onApprovalPressed!();
+                      }),
+                  SizedBox(height: Dimens.d16.responsive()),
+                  buildBottomSheetItem(
+                      icon: Icons.key_off,
+                      label: S.current.rejcect_label,
+                      color: Colors.red,
+                      onTap: () {
+                        navigator.pop();
+                        onRejectPressed!();
+                      }),
+                ],
+              ),
+            ),
         successDialog: (String title,
             String message,
             Func0<void>? onPositiveButtonPressed,

@@ -41,6 +41,7 @@ class MyTextFormField extends StatelessWidget {
       keyboardType: keyboardType,
       autofocus: false,
       validator: validator,
+      onChanged: onChanged,
       controller: controller,
     );
   }

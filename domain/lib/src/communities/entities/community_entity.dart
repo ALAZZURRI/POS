@@ -17,7 +17,9 @@ class CommunityEntity with _$CommunityEntity {
     @Default(CommunityEntity.defaultOwnerImage) String ownerImage,
     @Default(CommunityEntity.defaultIsOwnerCommunity) bool isOwnerCommunity,
     @Default(CommunityEntity.defaultisJoined) bool isJoined,
-    @Default(CommunityEntity.defaultCoverImageUrl) String coverImageUrl,
+    @Default(CommunityEntity.defaultisSendRequest) bool isSendRequest,
+    @Default(CommunityEntity.defaultCoverImageName) String coverImageName,
+    @Default(CommunityEntity.defaultLogoImageName) String logoImageName,
     @Default(CommunityEntity.defaultCommunityMembers)
     List<CommunityMembersEntity> communityMembers,
   }) = _CommunityEntity;
@@ -31,6 +33,8 @@ class CommunityEntity with _$CommunityEntity {
   static const defaultOwnerImage = '';
   static const defaultIsOwnerCommunity = false;
   static const defaultisJoined = false;
-  static const defaultCoverImageUrl = '';
+  static const defaultisSendRequest = false;
+  static const defaultCoverImageName = '';
+  static const defaultLogoImageName = '';
   static const List<CommunityMembersEntity> defaultCommunityMembers = [];
 }

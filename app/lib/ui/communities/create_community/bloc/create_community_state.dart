@@ -10,7 +10,8 @@ class CreateCommunityState extends BaseBlocState with _$CreateCommunityState {
   const factory CreateCommunityState({
     @Default('') String title,
     @Default('') String about,
-    @Default(null) XFile? image,
+    @Default(null) XFile? logoImage,
+    @Default(null) XFile? coverImage,
     @Default('') String onPageError,
     @Default(false) bool showLoginButtonLoading,
   }) = _CreateCommunityState;

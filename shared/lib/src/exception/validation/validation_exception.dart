@@ -21,4 +21,9 @@ enum ValidationExceptionKind {
   invalidPhoneNumber,
   invalidDateTime,
   passwordsAreNotMatch,
+
+  emptyTitleCommunity,
+  emptyAboutCommunity,
+  emptyLogoImageCommunity,
+  emptyCoverImageCommunity,
 }

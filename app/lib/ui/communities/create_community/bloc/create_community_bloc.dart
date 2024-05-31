@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:domain/domain.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:shared/shared.dart';
 
 import '../../../../app.dart';
 
@@ -23,8 +24,13 @@ class CreateCommunityBloc
       transformer: distinct(),
     );
 
-    on<ImageFileChanged>(
-      _onImageFileChanged,
+    on<CoverImageFileChangedCreateCommunity>(
+      _onCoverImageFileChangedCreateCommunity,
+      transformer: distinct(),
+    );
+
+    on<LogoImageFileChangedCreateCommunity>(
+      _onLogoImageFileChangedCreateCommunity,
       transformer: distinct(),
     );
 
@@ -52,10 +58,20 @@ class CreateCommunityBloc
     ));
   }
 
-  void _onImageFileChanged(
-      ImageFileChanged event, Emitter<CreateCommunityState> emit) {
+  void _onCoverImageFileChangedCreateCommunity(
+      CoverImageFileChangedCreateCommunity event,
+      Emitter<CreateCommunityState> emit) {
     emit(state.copyWith(
-      image: event.imageFile,
+      coverImage: event.imageFile,
+      onPageError: '',
+    ));
+  }
+
+  void _onLogoImageFileChangedCreateCommunity(
+      LogoImageFileChangedCreateCommunity event,
+      Emitter<CreateCommunityState> emit) {
+    emit(state.copyWith(
+      logoImage: event.imageFile,
       onPageError: '',
     ));
   }
@@ -65,11 +81,39 @@ class CreateCommunityBloc
       Emitter<CreateCommunityState> emit) async {
     return runBlocCatching(
       action: () async {
+        var coverImage;
+        var logoImage;
+
+        if (state.coverImage != null) {
+          coverImage = File(state.coverImage!.path);
+        }
+
+        if (state.logoImage != null) {
+          logoImage = File(state.logoImage!.path);
+        }
+
         await _createCommunityUseCase.execute(CreateCommunityInput(
-            title: state.title,
-            about: state.about,
-            coverImage: File(state.image!.path)));
-        await navigator.pop(result: true);
+          title: state.title,
+          about: state.about,
+          coverImage: coverImage,
+          logoImage: logoImage,
+        ));
+
+           await navigator.pop<bool>(
+                        result: true, useRootNavigator: true);
+
+        // final x = await navigator.showDialog(
+        //     AppPopupInfo.successDialog(
+        //       message: S.current.create_community_sucess_desc,
+        //       onNeutralButtonPressed: Func0(() => () async {
+                 
+        //           }),
+        //       onPositiveButtonPressed: Func0(() => () async {
+        //             await navigator.pop<bool>(
+        //                 result: true, useRootNavigator: true);
+        //           }),
+        //     ),
+        //     useRootNavigator: true);
       },
       handleError: true,
       doOnError: (e) async {

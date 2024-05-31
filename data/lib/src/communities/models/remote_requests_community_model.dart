@@ -10,9 +10,12 @@ class RemoteRequestsCommunityModel with _$RemoteRequestsCommunityModel {
   const factory RemoteRequestsCommunityModel({
     @JsonKey(name: 'id') String? id,
     @JsonKey(name: 'communityId') String? communityId,
-    @JsonKey(name: 'memberId') String? memberId,
+    @JsonKey(name: 'userId') String? userId,
     @JsonKey(name: 'communityName') String? communityName,
     @JsonKey(name: 'communityImage') String? communityImage,
+    @JsonKey(name: 'userName') String? userName,
+    @JsonKey(name: 'userImage') String? userImage,
+    @JsonKey(name: 'userPostion') String? userPostion,
     @JsonKey(name: 'requestDate') DateTime? requestDate,
     @JsonKey(name: 'status') int? status,
   }) = _RemoteRequestsCommunityModel;

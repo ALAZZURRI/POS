@@ -6,14 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
-import '../../../../app.dart';
-import '../../../../common_view/list_view_loader.dart';
-import '../../../../common_view/loading_item.dart';
-import '../../../../common_view/paged_view/common_paged_list_view.dart';
-import '../../../../common_view/paged_view/controller/common_paging_controller.dart';
-import '../../../../common_view/shimmer/shimmer_loading.dart';
-import '../communities_invitations/bloc/communities_invitations_event.dart';
-import '../communities_invitations/bloc/communities_invitations_state.dart';
+import '../../../../../app.dart';
+import '../../../../../common_view/list_view_loader.dart';
+import '../../../../../common_view/loading_item.dart';
+import '../../../../../common_view/paged_view/common_paged_list_view.dart';
+import '../../../../../common_view/paged_view/controller/common_paging_controller.dart';
+import '../../../../../common_view/shimmer/shimmer_loading.dart';
+import '../bloc/communities_invitations_event.dart';
+import '../bloc/communities_invitations_state.dart';
+import 'item_community_Invitation_view.dart';
 
 @RoutePage()
 class CommunitiesInvitationsBodyView extends StatefulWidget {
@@ -80,11 +81,12 @@ class _CommunitiesInvitationsBodyViewState extends BasePageState<
               ? const ListViewLoader()
               : CommonPagedListView<RequestsCommunityEntity>(
                   noItemsFoundIndicator: Center(
-                    child: Text(S.current.events_empty_title_label,
+                    child: Text(S.current.communities_invitations_label,
                         style: const TextStyle(fontSize: 16)),
                   ),
+                  
                   pagingController: _pagingController,
-                  itemBuilder: (context, community, index) {
+                  itemBuilder: (context, item, index) {
                     return Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: Dimens.d8.responsive(),
@@ -93,7 +95,28 @@ class _CommunitiesInvitationsBodyViewState extends BasePageState<
                       child: ShimmerLoading(
                         isLoading: state.isShimmerLoading,
                         loadingWidget: const LoadingItem(),
-                        child: Text(community.communityName),
+                        child: ItemCommunityInvitationView(
+                            requestsCommunityEntity: item,
+                            menuAction: () async {
+                              await navigator.showDialog(
+                                AppPopupInfo.requestActionsBottmSheet(
+                                  onRejectPressed: Func0(() async {
+                                    bloc.add(ReviewRequestButtonPressed(
+                                        requestId: item.id,
+                                        requestStatusId: 2));
+                                    _pagingController.updateItemAt(
+                                        index, item.copyWith(status: 2));
+                                  }),
+                                  onApprovalPressed: Func0(() async {
+                                    bloc.add(ReviewRequestButtonPressed(
+                                        requestId: item.id,
+                                        requestStatusId: 1));
+                                    _pagingController.updateItemAt(
+                                        index, item.copyWith(status: 2));
+                                  }),
+                                ),
+                              );
+                            }),
                       ),
                     );
                   },

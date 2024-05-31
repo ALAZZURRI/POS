@@ -6,12 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
-import '../../../../common_view/common_scaffold.dart';
-import '../../../../common_view/paged_view/common_paged_list_view.dart';
-import '../../../../common_view/paged_view/controller/common_paging_controller.dart';
-import '../../../../common_view/shimmer/rounded_rectangle_shimmer.dart';
-import '../../../../common_view/shimmer/shimmer_loading.dart';
-import '../../../app.dart';
+import '../../../../../common_view/common_scaffold.dart';
+import '../../../../../common_view/paged_view/common_paged_list_view.dart';
+import '../../../../../common_view/paged_view/controller/common_paging_controller.dart';
+import '../../../../../common_view/shimmer/rounded_rectangle_shimmer.dart';
+import '../../../../../common_view/shimmer/shimmer_loading.dart';
+import '../../../../app.dart';
+import '../../communities_invitations/widgets/item_community_Invitation_view.dart';
 
 @RoutePage()
 class MyRequestsCommunitiesBodyView extends StatefulWidget {
@@ -81,12 +82,13 @@ class _MyRequestsCommunitiesBodyViewState extends BasePageState<
                   ? const _ListViewLoader()
                   : CommonPagedListView<RequestsCommunityEntity>(
                       noItemsFoundIndicator: Center(
-                        // Display a "No MyRequestsCommunities Found" message when empty
-                        child: Text(S.current.events_empty_title_label,
+                        child: Text(
+                            S.current
+                                .my_communities_my_requests_empty_title_label,
                             style: const TextStyle(fontSize: 16)),
                       ),
                       pagingController: _pagingController,
-                      itemBuilder: (context, community, index) {
+                      itemBuilder: (context, item, index) {
                         return Padding(
                           padding: EdgeInsets.symmetric(
                             horizontal: Dimens.d8.responsive(),
@@ -94,9 +96,23 @@ class _MyRequestsCommunitiesBodyViewState extends BasePageState<
                           ),
                           child: ShimmerLoading(
                             isLoading: state
-                                .isShimmerLoading, // Show shimmer only when loading
+                                .isShimmerLoading,
                             loadingWidget: const _LoadingItem(),
-                            child: Text(community.communityName),
+                            child: ItemCommunityInvitationView(
+                                requestsCommunityEntity: item,
+                                menuAction: () async {
+                                  await navigator.showDialog(
+                                    AppPopupInfo.confirmDialog(
+                                      message: S.current.request_sent_title,
+                                      onPressed: Func0(() async {
+                                        bloc.add(CancelJoinRequestButtonPressed(
+                                            requestId: item.id));
+                                        _pagingController.updateItemAt(
+                                            index, item.copyWith(status: 2));
+                                      }),
+                                    ),
+                                  );
+                                }),
                           ),
                         );
                       },

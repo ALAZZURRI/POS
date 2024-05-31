@@ -15,10 +15,15 @@ class RequestsCommunityDataMapper extends BaseDataMapper<
       id: data?.id ?? RequestsCommunityEntity.defaultId,
       communityId:
           data?.communityId ?? RequestsCommunityEntity.defaultCommunityId,
-      memberId: data?.memberId ?? RequestsCommunityEntity.defaultMemberId,
+      userId: data?.userId ?? RequestsCommunityEntity.defaultUserId,
       communityName:
           data?.communityName ?? RequestsCommunityEntity.defaultCommunityName,
-      communityImage: data?.communityImage ?? RequestsCommunityEntity.defaultCommunityImage,
+      communityImage:
+          data?.communityImage ?? RequestsCommunityEntity.defaultCommunityImage,
+      userName: data?.userName ?? RequestsCommunityEntity.defaultUserName,
+      userImage: data?.userImage ?? RequestsCommunityEntity.defaultUserImage,
+      userPostion:
+          data?.userPostion ?? RequestsCommunityEntity.defaultUserPostion,
       requestDate: data?.requestDate ?? DateTime.now(),
       status: data?.status ?? RequestsCommunityEntity.defaultStatus,
     );

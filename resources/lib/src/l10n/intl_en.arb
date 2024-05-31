@@ -111,6 +111,8 @@
   "my_communities_label": "My Communities",
   "communities_requests_label": "Communities Requests",
   "communities_invitations_label": "Communities Invitations",
+  "invitations_empty_title_label": "No invitations available",
+  "my_communities_my_requests_empty_title_label": "no my Requests available",
   "communities_empty_title_label": "No communities available. Create a new community to get started!",
   "approval_label": "Approval",
   "rejcect_label": "Rejcect",
@@ -185,7 +187,11 @@
   "invalidUserName": "invalidUserName",
   "invalidPhoneNumber": "invalidPhoneNumber",
   "invalidDateTime": "invalidDateTime",
-  "passwordsAreNotMatch": "passwordsAreNotMatch",
+  "passwordsAreNotMatch": "passwords are not match",
+  "emptyLogoImageCommunity": "Community logo image is required",
+  "emptyCoverImageCommunity": "Community cover image is required",
+  "emptyTitleCommunity": "Community name is empty",
+  "emptyAboutCommunity": "Community description is empty",
   "info": "Info",
   "themeDark": "Dark",
   "themeLight": "Light",
@@ -206,10 +212,19 @@
   "location_datetime":"Loction & Datetime",
   "internet_currently_unavailable":"Internet is currently unavailable",
   "message":"Message",
-  "comments_empty_title_label":"لا توجد تعليقات حالياً",
-  "likes_empty_title_label":"لا توجد إعجابات حالياً",
-  "likes_label":"Likes"
-
-
+  "comments_empty_title_label":"No comments yet",
+  "likes_empty_title_label":"No likes yet",
+  "likes_label":"Likes",
+  "create_community_sucess_title":"Created Community",
+  "create_community_sucess_desc":"Congratulations! You have successfully created your community. You can now share whatever you want with your team",
+  "edit_community_sucess_title":"Edit Community",
+  "edit_community_sucess_desc":"Your community has been successfully updated",
+  "delete_community_confirm_title":"Delete Community",
+  "delete_community_confirm_desc":"are you sure you want to delete your community?",
+  "send_request_sucess_title":"Your Request Sent",
+  "send_request_sucess_desc":"Your request was successfully Sent. Track its status in your profile",
+  "change_state_request_sucess_title": "The request status has been successfully updated",
+  "leave_from_community_sucess_title": "You have successfully left the community",
+  "remove_member_from_community_sucess_title": "The user has been successfully removed from the community"
 
 }

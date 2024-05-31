@@ -14,9 +14,9 @@ class AppInfo {
 
   Future<void> init() async {
     _packageInfo = await PackageInfo.fromPlatform();
-    Log.d(_packageInfo!.packageName, name: 'APPLICATION_ID');
-    Log.d(_packageInfo!.appName, name: 'APP_NAME');
-    Log.d(_packageInfo!.version, name: 'VERSION_NAME');
-    Log.d(_packageInfo!.buildNumber, name: 'VERSION_CODE');
+    // Log.d(_packageInfo!.packageName, name: 'APPLICATION_ID');
+    // Log.d(_packageInfo!.appName, name: 'APP_NAME');
+    // Log.d(_packageInfo!.version, name: 'VERSION_NAME');
+    // Log.d(_packageInfo!.buildNumber, name: 'VERSION_CODE');
   }
 }

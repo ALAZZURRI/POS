@@ -101,9 +101,10 @@ class CommunitiesRepositoryImpl implements CommunitiesRepository {
   FutureOr<Object?> createCommunity(
       {required String title,
       required String about,
-      required File coverImage}) async {
+      required File coverImage,
+      required File logoImage}) async {
     await _communitiesRemoteDataSource.createCommunity(
-        title: title, about: about, coverImage: coverImage);
+        title: title, about: about, coverImage: coverImage,logoImage: logoImage);
     return null;
   }
 
@@ -112,9 +113,10 @@ class CommunitiesRepositoryImpl implements CommunitiesRepository {
       {required String id,
       required String title,
       required String about,
-      required Object image}) async {
+      required File coverImage,
+      required File logoImage}) async {
     await _communitiesRemoteDataSource.editCommunity(
-        id: id, title: title, about: about, image: image);
+        id: id, title: title, about: about, coverImage: coverImage,logoImage:logoImage);
     return null;
   }
 }

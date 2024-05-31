@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:domain/domain.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,8 +22,13 @@ class EditCommunityBloc
       transformer: distinct(),
     );
 
-    on<EditImageFileChanged>(
-      _onEditImageFileChanged,
+    on<EditCoverImageFileChanged>(
+      _onEditCoverImageFileChanged,
+      transformer: distinct(),
+    );
+
+    on<EditLogoImageFileChanged>(
+      _onEditLogoImageFileChanged,
       transformer: distinct(),
     );
 
@@ -54,10 +60,18 @@ class EditCommunityBloc
     ));
   }
 
-  void _onEditImageFileChanged(
-      EditImageFileChanged event, Emitter<EditCommunityState> emit) {
+  void _onEditCoverImageFileChanged(
+      EditCoverImageFileChanged event, Emitter<EditCommunityState> emit) {
     emit(state.copyWith(
-      image: event.imageFile,
+      coverImage: event.imageFile,
+      onPageError: '',
+    ));
+  }
+
+  void _onEditLogoImageFileChanged(
+      EditLogoImageFileChanged event, Emitter<EditCommunityState> emit) {
+    emit(state.copyWith(
+      logoImage: event.imageFile,
       onPageError: '',
     ));
   }
@@ -67,10 +81,12 @@ class EditCommunityBloc
     return runBlocCatching(
       action: () async {
         await _createCommunityUseCase.execute(EditCommunityInput(
-            id: event.id,
-            title: state.title,
-            about: state.about,
-            coverImage: state.image));
+          id: event.id,
+          title: state.title,
+          about: state.about,
+          coverImage: File(state.coverImage!.path),
+          logoImage: File(state.logoImage!.path),
+        ));
         await navigator.popAndPush(const AppRouteInfo.communities());
       },
       handleError: true,

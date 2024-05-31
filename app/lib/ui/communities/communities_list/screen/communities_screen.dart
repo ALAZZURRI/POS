@@ -29,7 +29,10 @@ class _CommunitiesScreenState
               IconButton(
                   icon: const Icon(Icons.group_add),
                   onPressed: () {
-                    navigator.push(const AppRouteInfo.createCommunity());
+                    final res =  navigator
+                        .push<bool>(const AppRouteInfo.createCommunity());
+
+                    print('================== ${res}');
                   }),
               IconButton(
                   icon: const Icon(Icons.search),

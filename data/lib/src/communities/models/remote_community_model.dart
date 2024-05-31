@@ -19,7 +19,9 @@ class RemoteCommunityModel with _$RemoteCommunityModel {
     @JsonKey(name: 'ownerImage') String? ownerImage,
     @JsonKey(name: 'isOwnerCommunity') bool? isOwnerCommunity,
     @JsonKey(name: 'isJoined') bool? isJoined,
-    @JsonKey(name: 'coverImageUrl') String? coverImageUrl,
+    @JsonKey(name: 'isSendRequest') bool? isSendRequest,
+    @JsonKey(name: 'coverImageName') String? coverImageName,
+    @JsonKey(name: 'logoImageName') String? logoImageName,
     @JsonKey(name: 'communitiesyMembers')
     List<RemoteCommunityMembersModel>? communityMemebers,
   }) = _RemoteCommunityModel;

@@ -5,6 +5,10 @@ class ValidationUtils {
     return password.isNotEmpty;
   }
 
+  static bool isNotNull(Object? obj) {
+    return obj != null;
+  }
+
   /// Check if a string is empty phone number.
   /// Return true if it is not empty.
   static bool isEmptyPhoneNumber(String phoneNumber) {
@@ -38,7 +42,8 @@ class ValidationUtils {
   /// Check if a string is a valid email.
   /// Return true if it is valid.
   static bool isValidEmail(String email) {
-    if (!RegExp(r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$').hasMatch(email.trim())) {
+    if (!RegExp(r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$')
+        .hasMatch(email.trim())) {
       return false;
     }
 
