@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:domain/domain.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:shared/shared.dart';
 
 import '../../../../app.dart';
 import 'communities_invitations.dart';
@@ -106,16 +105,14 @@ class CommunitiesInvitationsBloc
       action: () async {
         await _reviewRequestUseCase.execute(ReviewRequestInput(
             requestId: event.requestId, requestStatus: event.requestStatusId));
-        await navigator.showDialog(
-          AppPopupInfo.successDialog(
-            title: S.current.leave_lable,
-            message: S.current.delete_community_desc,
-            onPositiveButtonPressed: Func0(() async {
-              await navigator.pop();
-            }),
-            onNeutralButtonPressed: Func0(() async {}),
-          ),
-        );
+
+        await showSuccessDialog(S.current.change_state_request_success_title,
+            S.current.change_state_request_success_desc, () async {
+          final res = await navigator.pop(result: true, useRootNavigator: true);
+          if (res) {
+            await navigator.pop(result: true, useRootNavigator: true);
+          }
+        }, null);
       },
       handleError: true,
       doOnError: (e) async {

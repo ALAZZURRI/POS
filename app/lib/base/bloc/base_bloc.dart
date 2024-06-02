@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:ffi';
+import 'dart:ui';
 
 import 'package:domain/domain.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,8 +13,8 @@ abstract class BaseBloc<E extends BaseBlocEvent, S extends BaseBlocState>
   BaseBloc(super.initialState);
 }
 
-abstract class BaseBlocDelegate<E extends BaseBlocEvent, S extends BaseBlocState>
-    extends Bloc<E, S> {
+abstract class BaseBlocDelegate<E extends BaseBlocEvent,
+    S extends BaseBlocState> extends Bloc<E, S> {
   BaseBlocDelegate(super.initialState);
 
   late final AppNavigator navigator;
@@ -26,7 +28,8 @@ abstract class BaseBlocDelegate<E extends BaseBlocEvent, S extends BaseBlocState
     _commonBloc = commonBloc;
   }
 
-  CommonBloc get commonBloc => this is CommonBloc ? this as CommonBloc : _commonBloc;
+  CommonBloc get commonBloc =>
+      this is CommonBloc ? this as CommonBloc : _commonBloc;
 
   @override
   void add(E event) {
@@ -99,6 +102,36 @@ abstract class BaseBlocDelegate<E extends BaseBlocEvent, S extends BaseBlocState
       await recursion?.future;
       await doOnEventCompleted?.call();
     }
+  }
+
+  Future<Void?> showSuccessDialog(
+    String title,
+    String desc,
+    VoidCallback? onPositiveButtonPressed,
+    VoidCallback? onNeutralButtonPressed,
+  ) async {
+    await navigator.showDialog(
+        AppPopupInfo.successDialog(
+            title: title,
+            message: desc,
+            onNeutralButtonPressed: onNeutralButtonPressed,
+            onPositiveButtonPressed: onPositiveButtonPressed),
+        useRootNavigator: true);
+    return null;
+  }
+
+  Future<void> showErrorDialog(
+      String title,
+      String message,
+      VoidCallback? onPositiveButtonPressed,
+      VoidCallback? onNeutralButtonPressed) async {
+    await navigator.showDialog(
+      AppPopupInfo.errorDialog(
+        title: title,
+        message: message,
+        onPressed: onPositiveButtonPressed,
+      ),
+    );
   }
 
   bool _forceHandleError(AppException appException) {

@@ -10,16 +10,13 @@ import '../../../../app.dart';
 @Injectable()
 class CommunityDetailsBloc
     extends BaseBloc<CommunityDetailsEvent, CommunityDetailsState> {
-  CommunityDetailsBloc(
-      this._changeCommunityStatusUseCase,
-      this._sendJoinRequestCommunityUseCase,
-      this._leaveFromCommunityUseCase)
+  CommunityDetailsBloc(this._changeCommunityStatusUseCase,
+      this._sendJoinRequestCommunityUseCase, this._leaveFromCommunityUseCase)
       : super(CommunityDetailsState()) {
     on<CommunityDetailsPageInitiated>(
       _onCommunityDetailsPageInitiated,
       transformer: log(),
     );
-
 
     on<DeleteCommunityButtonPressed>(
       _onDeleteCommunityButtonPressed,
@@ -42,10 +39,7 @@ class CommunityDetailsBloc
 
   FutureOr<void> _onCommunityDetailsPageInitiated(
       CommunityDetailsPageInitiated event,
-      Emitter<CommunityDetailsState> emit) async {
-  
-  }
-
+      Emitter<CommunityDetailsState> emit) async {}
 
   FutureOr<void> _onDeleteCommunityButtonPressed(
       DeleteCommunityButtonPressed event,
@@ -61,7 +55,6 @@ class CommunityDetailsBloc
             onPositiveButtonPressed: Func0(() async {
               await navigator.pop();
             }),
-            onNeutralButtonPressed: Func0(() async {}),
           ),
         );
       },
@@ -79,18 +72,14 @@ class CommunityDetailsBloc
       action: () async {
         await _sendJoinRequestCommunityUseCase.execute(
             SendJoinRequestCommunityInput(communityId: event.communityId));
-        await navigator.showDialog(
-          AppPopupInfo.successDialog(
-            title: S.current.join_label,
-            message: S.current.delete_community_desc,
-            onPositiveButtonPressed: Func0(() async {
-              navigator.popUntilRoot();
-            }),
-            onNeutralButtonPressed: Func0(() async {
-              await navigator.pop();
-            }),
-          ),
-        );
+
+        await showSuccessDialog(S.current.send_request_sucess_title,
+            S.current.send_request_sucess_desc, () async {
+          final res = await navigator.pop(result: true, useRootNavigator: true);
+          if (res) {
+            await navigator.pop(result: true, useRootNavigator: true);
+          }
+        }, null);
       },
       handleError: true,
       doOnError: (e) async {
@@ -106,16 +95,14 @@ class CommunityDetailsBloc
       action: () async {
         await _leaveFromCommunityUseCase.execute(LeaveFromCommunityInput(
             communityId: event.communityId, userId: event.userId));
-        await navigator.showDialog(
-          AppPopupInfo.successDialog(
-            title: S.current.leave_lable,
-            message: S.current.delete_community_desc,
-            onPositiveButtonPressed: Func0(() async {
-              await navigator.pop();
-            }),
-            onNeutralButtonPressed: Func0(() async {}),
-          ),
-        );
+
+        await showSuccessDialog(S.current.leave_from_community_success_title,
+            S.current.leave_from_community_success_desc, () async {
+          final res = await navigator.pop(result: true, useRootNavigator: true);
+          if (res) {
+            await navigator.pop(result: true, useRootNavigator: true);
+          }
+        }, null);
       },
       handleError: true,
       doOnError: (e) async {

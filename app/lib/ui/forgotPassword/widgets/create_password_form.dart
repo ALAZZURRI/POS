@@ -96,7 +96,6 @@ class _CreatePasswordFormState
   }
 
   _createPassword() async {
-    print('dsasdsadds');
     final String password = passwordController.text.trim();
     final String confirmPassword = confirmPasswordController.text.trim();
     bloc.add(PasswordTextFieldCreatPasswordChanged(password: password));

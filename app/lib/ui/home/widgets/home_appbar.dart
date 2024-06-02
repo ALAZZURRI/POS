@@ -64,7 +64,7 @@ class HomeSliverAppBar extends BaseWidget {
           buildHeaderText(context),
           Padding(
             padding: EdgeInsets.all(Dimens.d16.responsive()),
-            child: HomeSearchBarView(),
+            child: const HomeSearchBarView(),
           ),
         ],
       ),

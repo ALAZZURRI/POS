@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:domain/domain.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:shared/shared.dart';
 
 import '../../../../app.dart';
 
@@ -99,21 +98,13 @@ class CreateCommunityBloc
           logoImage: logoImage,
         ));
 
-           await navigator.pop<bool>(
-                        result: true, useRootNavigator: true);
-
-        // final x = await navigator.showDialog(
-        //     AppPopupInfo.successDialog(
-        //       message: S.current.create_community_sucess_desc,
-        //       onNeutralButtonPressed: Func0(() => () async {
-                 
-        //           }),
-        //       onPositiveButtonPressed: Func0(() => () async {
-        //             await navigator.pop<bool>(
-        //                 result: true, useRootNavigator: true);
-        //           }),
-        //     ),
-        //     useRootNavigator: true);
+        await showSuccessDialog(S.current.create_community_sucess_title,
+            S.current.create_community_sucess_desc, () async {
+          final res = await navigator.pop(result: true, useRootNavigator: true);
+          if (res) {
+            await navigator.pop(result: true, useRootNavigator: true);
+          }
+        }, null);
       },
       handleError: true,
       doOnError: (e) async {

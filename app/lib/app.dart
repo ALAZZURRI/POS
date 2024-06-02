@@ -27,7 +27,7 @@ export 'common_view/network_image.dart';
 export 'common_view/popup/common_dialog.dart';
 export 'common_view/popup/popup_button.dart';
 export 'common_view/popup/popup_type.dart';
-export 'common_view/success_dialog.dart';
+export 'common_view/custom_dialog.dart';
 export 'config/app_config.dart';
 export 'di/di.dart';
 export 'exception_handler/exception_handler.dart';

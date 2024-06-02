@@ -1,12 +1,23 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../app.dart';
 import '../../../utils/app_theme.dart';
 
+// Enum to specify image source
+enum ImageSourceType { network, file }
+
 class UploadImageView extends StatelessWidget {
   final String? imageUrl;
+  final ImageSourceType? imageSourceType;
 
-  const UploadImageView({super.key, this.imageUrl});
+  const UploadImageView({
+    super.key,
+    this.imageUrl,
+    this.imageSourceType,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,15 +35,22 @@ class UploadImageView extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          if (imageUrl != null)
+          if (imageUrl != null && imageSourceType != null)
             ClipRRect(
               borderRadius: BorderRadius.circular(8.0),
-              child: Image.network(
-                imageUrl!,
-                width: double.infinity,
-                height: double.infinity,
-                fit: BoxFit.cover,
-              ),
+              child: imageSourceType == ImageSourceType.network
+                  ? Image.network(
+                      imageUrl!,
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                    )
+                  : Image.file(
+                      File(imageUrl!),
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
             )
           else
             Center(
@@ -73,7 +91,17 @@ class UploadImageView extends StatelessWidget {
                 Icons.edit,
                 color: AppColors.colorScheme.primary,
               ),
-              onPressed: () {},
+              onPressed: () async {
+                // Handle image selection
+                final ImagePicker picker = ImagePicker();
+                final XFile? pickedFile = await picker.pickImage(
+                  source: ImageSource.gallery,
+                );
+
+                if (pickedFile != null) {
+                  // Perform necessary action with pickedFile
+                }
+              },
             ),
           ),
         ],
@@ -81,6 +109,7 @@ class UploadImageView extends StatelessWidget {
     );
   }
 }
+
 
 
 //  showModalBottomSheet(

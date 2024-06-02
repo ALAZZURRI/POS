@@ -74,7 +74,6 @@ class EventsListBloc extends BaseBloc<EventsListEvent, EventsListState> {
               await navigator.pop();
               add(const EventsListPageInitiated());
             }),
-            onNeutralButtonPressed: Func0(() async {}),
           ),
         );
       },

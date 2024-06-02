@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:shared/shared.dart';
 
@@ -9,16 +11,26 @@ part 'app_popup_info.freezed.dart';
 @freezed
 class AppPopupInfo with _$AppPopupInfo {
   const factory AppPopupInfo.confirmDialog({
+    @Default('') String? title,
     @Default('') String message,
-    Func0<void>? onPressed,
+    @Default(null) String? confirmButtonText,
+    VoidCallback? onPositiveButtonPressed,
+    VoidCallback? onNeutralButtonPressed,
   }) = _ConfirmDialog;
 
-  const factory AppPopupInfo.errorWithRetryDialog({
+  const factory AppPopupInfo.successDialog({
+    @Default('') String? title,
     @Default('') String message,
-    Func0<void>? onRetryPressed,
-  }) = _ErrorWithRetryDialog;
+    VoidCallback? onPositiveButtonPressed,
+    VoidCallback? onNeutralButtonPressed,
+  }) = _SuccessDialog;
 
-  const factory AppPopupInfo.requiredLoginDialog() = _RequiredLoginDialog;
+  const factory AppPopupInfo.errorDialog({
+    @Default(null) String? title,
+    @Default('') String message,
+    @Default(null) String? errorButtonText,
+    VoidCallback? onPressed,
+  }) = _ErrorDialog;
 
   const factory AppPopupInfo.communityActionsModalBottmSheet({
     Func0<void>? onAddMemberPressed,
@@ -41,19 +53,6 @@ class AppPopupInfo with _$AppPopupInfo {
     Func0<void>? onApprovalPressed,
     Func0<void>? onRejectPressed,
   }) = _RequestActionsBottmSheet;
-
-  const factory AppPopupInfo.successDialog({
-    @Default('') String title,
-    @Default('') String message,
-    Func0<void>? onPositiveButtonPressed,
-    Func0<void>? onNeutralButtonPressed,
-  }) = _SuccessDialog;
-
-  const factory AppPopupInfo.errorDialog({
-    @Default('') String title,
-    @Default('') String message,
-    Func0<void>? onPressed,
-  }) = _ErrorDialog;
 
   const factory AppPopupInfo.recognitionDetailsModalBottmSheet({
     required RecognitionEntity recognitionEntity,

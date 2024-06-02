@@ -75,7 +75,7 @@ class CommonDialog extends StatelessWidget {
       actions: actions
           .map(
             (e) => TextButton(
-              onPressed: e.onPressed?.function,
+              onPressed: e.onPressed,
               child: Text(
                 e.text ?? S.current.na,
                 style: e.isDefault
@@ -104,7 +104,7 @@ class CommonDialog extends StatelessWidget {
     return CupertinoAlertDialog(
       actions: actions
           .map((e) => CupertinoDialogAction(
-                onPressed: e.onPressed?.function,
+                onPressed: e.onPressed,
                 child: Text(
                   e.text ?? S.current.na,
                   style: e.isDefault

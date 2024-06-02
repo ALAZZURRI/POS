@@ -226,8 +226,25 @@
   "delete_community_confirm_desc": "هل أنت متأكد أنك تريد حذف مجموعتك ؟",
   "send_request_sucess_title": "تم إرسال طلبك!",
   "send_request_sucess_desc": "تم إرسال طلبك بنجاح. تابع حالة الطلب في ملفك الشخصي",
-  "change_state_request_sucess_title": "تم تحديث حالة الطلب بنجاح ",
-  "leave_from_community_sucess_title": "تم مغادر المجموعة",
-  "remove_member_from_community_sucess_title":  "تم حذف المستخدم من المجموعة"
+  "change_state_request_success_title": " تحديث  الطلب ",
+  "change_state_request_success_desc": "تم تحديث حالة الطلب بنجاح ",
+  "leave_from_community_confirm_title": " مغادر المجموعة",
+  "leave_from_community_confirm_desc": "هل أنت متأكد أنك تريد مغادرة المجموعة",
+  "leave_from_community_success_title": " مغادر المجموعة",
+  "leave_from_community_success_desc": "تم مغادرة المجموعة بنجاح",
+  "cancel_request_community_confirm_title": "إلغاء طلبك",
+  "cancel_request_community_confirm_desc": "هل أنت متأكد أنك تريد العاء طلب انظامك للمجموعة",
+  "cancel_request_community_success_title": " إلغاء طلبك ",
+  "cancel_request_community_success_desc": "تم إلغاء طلبك بنجاح لكن يمكنك الإنظام مره اخرى لاحقاً ",
+  "remove_member_from_community_success_title":  " حذف المستخدم من المجموعة",
+  "remove_member_from_community_success_desc":  " حذف المستخدم ",
+  "remove_member_from_community_confirm_title":  " حذف المستخدم من المجموعة",
+  "remove_member_from_community_confirm_desc":  "هل أنت متأكد أنك تريد حذف المستخدم من مجموعتك ؟ ",
+  "cancel_label":  "إلغاء",
+  "ok_label":  "إلغاء",
+  "confirm_label":  "إلغاء",
+  "cancel_request_label":  "إلغاء الطلب",
+  "community_members_empty_title_label": "لا توجد اعضاء حالياً . كن أول من ينظم للمجموعة !"
+
 
 }

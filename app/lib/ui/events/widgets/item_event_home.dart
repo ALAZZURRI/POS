@@ -158,7 +158,6 @@ class ItemEventHomeView extends BaseWidget {
             title: S.current.event_enrolled_title,
             message: S.current.event_enrolled_desc,
             onPositiveButtonPressed: Func0(() {}),
-            onNeutralButtonPressed: Func0(() {}),
           ),
           useRootNavigator: false,
         );

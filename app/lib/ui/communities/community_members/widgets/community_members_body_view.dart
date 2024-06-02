@@ -32,11 +32,12 @@ class _CommunityMembersBodyViewState
   @override
   void initState() {
     super.initState();
-    bloc.add(CommunityMembersPageInitiated(
+    context.read<CommunityMembersBloc>().add(CommunityMembersPageInitiated(
         communityId: widget.communityEntity.communityId));
     _pagingController.listen(
-      onLoadMore: () => bloc.add(CommunityMembersLoadMore(
-          communityId: widget.communityEntity.communityId)),
+      onLoadMore: () => context.read<CommunityMembersBloc>().add(
+          CommunityMembersLoadMore(
+              communityId: widget.communityEntity.communityId)),
     );
   }
 
@@ -80,7 +81,8 @@ class _CommunityMembersBodyViewState
         onRefresh: () {
           final completer = Completer<void>();
           bloc.add(CommunityMembersPageRefreshed(
-              completer: completer, communityId: ''));
+              completer: completer,
+              communityId: widget.communityEntity.communityId));
           return completer.future;
         },
         child: state.isLoading
@@ -91,12 +93,12 @@ class _CommunityMembersBodyViewState
   Widget _buildCommonPagedListView(CommunityMembersState state) =>
       CommonPagedListView<CommunityMembersEntity>(
         noItemsFoundIndicator: EmptyWidget(
-          message: S.current.events_empty_title_label,
-          icon: Icons.group,
+          message: S.current.community_members_empty_title_label,
+          icon: Icons.person,
         ),
         firstPageErrorIndicator: EmptyWidget(
-          message: S.current.communities_empty_title_label,
-          icon: Icons.group,
+          message: S.current.community_members_empty_title_label,
+          icon: Icons.person,
         ),
         pagingController: _pagingController,
         itemBuilder: (context, communityMembersEntity, index) {
@@ -112,17 +114,17 @@ class _CommunityMembersBodyViewState
                   communityMembersEntity: communityMembersEntity,
                   isOwnerCommunity: widget.communityEntity.isOwnerCommunity,
                   onDeleteMemeber: () async {
-                    await navigator.showDialog(
-                      AppPopupInfo.confirmDialog(
-                        message: S.current.delete_community_title,
-                        onPressed: Func0(() async {
-                          bloc.add(DeleteMemeberFromCommunityButtonPressed(
-                              communityId: widget.communityEntity.communityId,
-                              userId: communityMembersEntity.userId));
-                          _pagingController.removeItemAt(index);
-                        }),
-                      ),
-                    );
+                    await showConfirmDialog(
+                        S.current.remove_member_from_community_confirm_title,
+                        S.current.remove_member_from_community_confirm_desc,
+                        S.current.delete_label, () {
+                      bloc.add(DeleteMemeberFromCommunityButtonPressed(
+                          communityId: widget.communityEntity.communityId,
+                          userId: communityMembersEntity.userId));
+                      _pagingController.removeItemAt(index);
+                    }, null);
+
+                    ;
                   }),
             ),
           );

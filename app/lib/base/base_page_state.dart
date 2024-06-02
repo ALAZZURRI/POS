@@ -10,11 +10,12 @@ import '../app.dart';
 abstract class BasePageState<T extends StatefulWidget, B extends BaseBloc>
     extends BasePageStateDelegate<T, B> with LogMixin {}
 
-abstract class BasePageStateDelegate<T extends StatefulWidget, B extends BaseBloc> extends State<T>
-    implements ExceptionHandlerListener {
+abstract class BasePageStateDelegate<T extends StatefulWidget,
+    B extends BaseBloc> extends State<T> implements ExceptionHandlerListener {
   late final AppNavigator navigator = GetIt.instance.get<AppNavigator>();
   late final AppBloc appBloc = GetIt.instance.get<AppBloc>();
-  late final ExceptionMessageMapper exceptionMessageMapper = const ExceptionMessageMapper();
+  late final ExceptionMessageMapper exceptionMessageMapper =
+      const ExceptionMessageMapper();
   late final ExceptionHandler exceptionHandler = ExceptionHandler(
     navigator: navigator,
     listener: this,
@@ -67,7 +68,8 @@ abstract class BasePageStateDelegate<T extends StatefulWidget, B extends BaseBlo
                     children: [
                       buildPage(context),
                       BlocBuilder<CommonBloc, CommonState>(
-                        buildWhen: (previous, current) => previous.isLoading != current.isLoading,
+                        buildWhen: (previous, current) =>
+                            previous.isLoading != current.isLoading,
                         builder: (context, state) => Visibility(
                           visible: state.isLoading,
                           child: buildPageLoading(),
@@ -108,6 +110,22 @@ abstract class BasePageStateDelegate<T extends StatefulWidget, B extends BaseBlo
 
   String handleExceptionMessage(AppException appException) {
     return exceptionMessageMapper.map(appException);
+  }
+
+  Future<void> showConfirmDialog(
+      String title,
+      String message,
+      String confirmButtonText,
+      VoidCallback? onPositiveButtonPressed,
+      VoidCallback? onNeutralButtonPressed) async {
+    await navigator.showDialog(
+      AppPopupInfo.confirmDialog(
+          title: title,
+          message: message,
+          confirmButtonText: confirmButtonText,
+          onPositiveButtonPressed: onPositiveButtonPressed,
+          onNeutralButtonPressed: onNeutralButtonPressed),
+    );
   }
 
   @override

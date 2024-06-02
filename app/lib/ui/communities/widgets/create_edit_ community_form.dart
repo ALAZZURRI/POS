@@ -40,23 +40,21 @@ class CreateOrEditCommunityForm extends StatelessWidget {
                         source: Source.Local,
                         width: 100,
                         height: 100,
-                      ); 
+                      );
                     }
                   },
                 ),
                 InkWell(
                   onTap: () async {
-                        // await navigator.pop<bool>(
-                        // result: true, useRootNavigator: true);
-                    // final imagePicker = ImagePicker();
-                    // final pickedImage = await imagePicker.pickImage(
-                    //     source: ImageSource.gallery);
+                    final imagePicker = ImagePicker();
+                    final pickedImage = await imagePicker.pickImage(
+                        source: ImageSource.gallery);
 
-                    // if (pickedImage != null) {
-                    //   context
-                    //       .read<CreateCommunityBloc>()
-                    //       .add(LogoImageFileChangedCreateCommunity(imageFile: pickedImage));
-                    // }
+                    if (pickedImage != null) {
+                      context.read<CreateCommunityBloc>().add(
+                          LogoImageFileChangedCreateCommunity(
+                              imageFile: pickedImage));
+                    }
                   },
                   child: Container(
                     width: 32.0,
@@ -110,12 +108,22 @@ class CreateOrEditCommunityForm extends StatelessWidget {
             BlocBuilder<CreateCommunityBloc, CreateCommunityState>(
               builder: (context, state) {
                 if (state.coverImage?.path != null) {
-                  return CustomNetworkImage(
-                    shape: ImageShape.Circle,
-                    filePath: state.coverImage!.path,
-                    source: Source.Local,
-                    width: 100,
-                    height: 100,
+                  return InkWell(
+                    onTap: () async {
+                      final imagePicker = ImagePicker();
+                      final pickedImage = await imagePicker.pickImage(
+                          source: ImageSource.gallery);
+
+                      if (pickedImage != null) {
+                        context.read<CreateCommunityBloc>().add(
+                            CoverImageFileChangedCreateCommunity(
+                                imageFile: pickedImage));
+                      }
+                    },
+                    child: UploadImageView(
+                      imageUrl: state.coverImage!.path,
+                      imageSourceType: ImageSourceType.file,
+                    ),
                   );
                 } else {
                   return InkWell(
@@ -125,9 +133,9 @@ class CreateOrEditCommunityForm extends StatelessWidget {
                           source: ImageSource.gallery);
 
                       if (pickedImage != null) {
-                        context
-                            .read<CreateCommunityBloc>()
-                            .add(CoverImageFileChangedCreateCommunity(imageFile: pickedImage));
+                        context.read<CreateCommunityBloc>().add(
+                            CoverImageFileChangedCreateCommunity(
+                                imageFile: pickedImage));
                       }
                     },
                     child: const UploadImageView(

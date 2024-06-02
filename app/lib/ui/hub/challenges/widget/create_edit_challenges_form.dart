@@ -94,7 +94,6 @@ class CreateOrEditChallengeForm extends BaseWidget {
                     title: S.current.create_challenge_title_label,
                     message: S.current.create_challenge_title_label,
                     onPositiveButtonPressed: Func0(() async {}),
-                    onNeutralButtonPressed: Func0(() async {}),
                   ),
                   useRootNavigator: true,
                 );

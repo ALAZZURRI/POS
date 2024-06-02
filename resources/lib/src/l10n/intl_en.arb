@@ -223,8 +223,25 @@
   "delete_community_confirm_desc":"are you sure you want to delete your community?",
   "send_request_sucess_title":"Your Request Sent",
   "send_request_sucess_desc":"Your request was successfully Sent. Track its status in your profile",
-  "change_state_request_sucess_title": "The request status has been successfully updated",
-  "leave_from_community_sucess_title": "You have successfully left the community",
-  "remove_member_from_community_sucess_title": "The user has been successfully removed from the community"
+  "change_state_request_success_desc": "The request status has been successfully updated",
+  "change_state_request_success_title": "Update Request ",
+  "leave_from_community_confirm_title": "Leave Community",
+  "leave_from_community_confirm_desc": "are you sure you want to leave from community?",
+  "leave_from_community_success_title": "Leave Community",
+  "leave_from_community_success_desc": "You have successfully left the community",
+  "cancel_request_community_confirm_title": "Cancel Request",
+  "cancel_request_community_confirm_desc": "are you sure you want to cancel your request?",
+  "cancel_request_community_success_title": "Cancel Request",
+  "cancel_request_community_success_desc": "Your request has been successfully canceled, but you can join again later.",
+  "remove_member_from_community_success_title": "Remove Member from Community",
+  "remove_member_from_community_success_desc": "Member has been removed",
+  "remove_member_from_community_confirm_title": "Remove Member from Community",
+  "remove_member_from_community_confirm_desc": "Are you sure you want to remove the member from your community?",
+  "cancel_label": "Cancel",
+  "ok_label": "OK",
+  "confirm_label": "Confirm",
+  "cancel_request_label": "Cancel Request",
+  "community_members_empty_title_label": "No members currently. Be the first to join the community!"
+
 
 }

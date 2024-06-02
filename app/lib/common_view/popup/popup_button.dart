@@ -1,5 +1,6 @@
+import 'dart:ui';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:shared/shared.dart';
 
 part 'popup_button.freezed.dart';
 
@@ -9,7 +10,7 @@ class PopupButton with _$PopupButton {
 
   const factory PopupButton({
     String? text,
-    Func0<void>? onPressed,
+    VoidCallback? onPressed,
     @Default(false) bool isDefault,
   }) = _PopupButton;
 }

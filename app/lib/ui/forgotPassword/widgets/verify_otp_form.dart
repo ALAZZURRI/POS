@@ -66,7 +66,6 @@ class _VerifyOtpFormState extends BasePageState<VerifyOtpForm, VerifyOtpBloc> {
       );
 
   _verifyOtp() async {
-    print("=============" + widget.email);
     bloc.add(VerifyOtpButtonPressed(email: widget.email));
   }
 }

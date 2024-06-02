@@ -31,7 +31,7 @@ class _CommunityDetailsBodyViewState
           _buildCommunityDetailsAppBar(widget.communityEntity.title),
           _buildCommunityDetailsContent(),
           _buildMembersList(),
-          _buildJoinButton(),
+          if (!widget.communityEntity.isOwnerCommunity) _buildJoinButton(),
         ],
       ),
     );
@@ -127,7 +127,7 @@ class _CommunityDetailsBodyViewState
             minimumSize: Size.fromHeight(Dimens.d40.responsive()),
           ),
           onPressed: () {
-            if (widget.communityEntity.isJoined) {
+            if (!widget.communityEntity.isJoined) {
               bloc.add(JoinToCommunityButtonPressed(
                   communityId: widget.communityEntity.communityId));
             } else {

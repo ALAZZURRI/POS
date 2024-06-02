@@ -78,9 +78,6 @@ class ChangePasswordBloc
             onPositiveButtonPressed: Func0(() async {
               await navigator.pop();
             }),
-            onNeutralButtonPressed: Func0(() async {
-              await navigator.pop();
-            }),
           ),
         );
       },

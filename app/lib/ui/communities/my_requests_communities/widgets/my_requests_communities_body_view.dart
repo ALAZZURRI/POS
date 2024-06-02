@@ -95,23 +95,20 @@ class _MyRequestsCommunitiesBodyViewState extends BasePageState<
                             vertical: Dimens.d4.responsive(),
                           ),
                           child: ShimmerLoading(
-                            isLoading: state
-                                .isShimmerLoading,
+                            isLoading: state.isShimmerLoading,
                             loadingWidget: const _LoadingItem(),
                             child: ItemCommunityInvitationView(
                                 requestsCommunityEntity: item,
                                 menuAction: () async {
-                                  await navigator.showDialog(
-                                    AppPopupInfo.confirmDialog(
-                                      message: S.current.request_sent_title,
-                                      onPressed: Func0(() async {
-                                        bloc.add(CancelJoinRequestButtonPressed(
-                                            requestId: item.id));
-                                        _pagingController.updateItemAt(
-                                            index, item.copyWith(status: 2));
-                                      }),
-                                    ),
-                                  );
+                                  await showConfirmDialog(
+                                      S.current.cancel_request_community_confirm_title,
+                                      S.current.cancel_request_community_confirm_desc,
+                                      S.current.cancel_label, () {
+                                    bloc.add(CancelJoinRequestButtonPressed(
+                                        requestId: item.id));
+                                    _pagingController.updateItemAt(
+                                        index, item.copyWith(status: 2));
+                                  }, null);
                                 }),
                           ),
                         );

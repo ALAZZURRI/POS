@@ -1,4 +1,5 @@
 import 'package:domain/domain.dart';
+import 'package:flutter/material.dart';
 import 'package:shared/shared.dart';
 
 import '../app.dart';
@@ -30,7 +31,8 @@ class ExceptionHandler {
             break;
           case RemoteExceptionKind.noInternet:
           case RemoteExceptionKind.timeout:
-            _showErrorSnackBar(message: S.current.internet_currently_unavailable);
+            _showErrorSnackBar(
+                message: S.current.internet_currently_unavailable);
 
             break;
           default:
@@ -63,28 +65,11 @@ class ExceptionHandler {
 
   Future<void> _showErrorDialog({
     required String message,
-    Func0<void>? onPressed,
-    bool isRefreshTokenFailed = false,
+    VoidCallback? onPressed,
   }) async {
-    await navigator
-        .showDialog(AppPopupInfo.confirmDialog(
+    await navigator.showDialog(AppPopupInfo.errorDialog(
       message: message,
       onPressed: onPressed,
-    ))
-        .then((value) {
-      if (isRefreshTokenFailed) {
-        listener.onRefreshTokenFailed();
-      }
-    });
-  }
-
-  Future<void> _showErrorDialogWithRetry({
-    required String message,
-    required Func0<void>? onRetryPressed,
-  }) async {
-    await navigator.showDialog(AppPopupInfo.errorWithRetryDialog(
-      message: message,
-      onRetryPressed: onRetryPressed,
     ));
   }
 }
