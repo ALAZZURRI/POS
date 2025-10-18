@@ -24,17 +24,17 @@ class CommonBloc extends BaseBloc<CommonEvent, CommonState> {
     LoadingVisibilityEmitted event,
     Emitter<CommonState> emit,
   ) {
-    emit(state.copyWith(
-      isLoading: state.loadingCount == 0 && event.isLoading
-          ? true
-          : state.loadingCount == 1 && !event.isLoading ||
-                  state.loadingCount <= 0
-              ? false
-              : state.isLoading,
-      loadingCount: event.isLoading
-          ? state.loadingCount.plus(1)
-          : state.loadingCount.minus(1),
-    ));
+    // emit(state.copyWith(
+    //   isLoading: state.loadingCount == 0 && event.isLoading
+    //       ? true
+    //       : state.loadingCount == 1 && !event.isLoading ||
+    //               state.loadingCount <= 0
+    //           ? false
+    //           : state.isLoading,
+    //   loadingCount: event.isLoading
+    //       ? state.loadingCount.plus(1)
+    //       : state.loadingCount.minus(1),
+    // ));
   }
 
   FutureOr<void> _onExceptionEmitted(

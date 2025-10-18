@@ -22,7 +22,6 @@ class ExceptionMessageMapper {
           RemoteExceptionKind.cancellation =>
             S.current.unknownException('UE-04'),
           RemoteExceptionKind.unknown => S.current.unknownException('UE-05'),
-          RemoteExceptionKind.refreshTokenFailed => S.current.tokenExpired,
           RemoteExceptionKind.decodeError =>
             S.current.unknownException('UE-06'),
         },
@@ -33,24 +32,14 @@ class ExceptionMessageMapper {
           ValidationExceptionKind.emptyEmail => S.current.emptyEmail,
           ValidationExceptionKind.invalidEmail => S.current.invalidEmail,
           ValidationExceptionKind.invalidPassword => S.current.invalidPassword,
-          ValidationExceptionKind.invalidUserName => S.current.invalidUserName,
           ValidationExceptionKind.invalidPhoneNumber =>
             S.current.invalidPhoneNumber,
-          ValidationExceptionKind.invalidDateTime => S.current.invalidDateTime,
           ValidationExceptionKind.passwordsAreNotMatch =>
             S.current.passwordsAreNotMatch,
-          ValidationExceptionKind.emptyCommentContent => S.current.invalidEmail,
           ValidationExceptionKind.emptyPassword => S.current.invalidPassword,
-          ValidationExceptionKind.emptyTitleCommunity =>
-            S.current.emptyTitleCommunity,
-          ValidationExceptionKind.emptyAboutCommunity =>
-            S.current.emptyAboutCommunity,
-          ValidationExceptionKind.emptyLogoImageCommunity =>
-            S.current.emptyLogoImageCommunity,
-          ValidationExceptionKind.emptyCoverImageCommunity =>
-            S.current.emptyCoverImageCommunity,
+    
         },
-      AppExceptionType.remoteConfig => S.current.unknownException('UE-100'),
+      AppExceptionType.remoteConfig => "",
     };
   }
 }

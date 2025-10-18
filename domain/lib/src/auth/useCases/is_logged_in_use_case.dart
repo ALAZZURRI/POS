@@ -3,7 +3,6 @@ import 'package:injectable/injectable.dart';
 
 import '../../../domain.dart';
 import '../../base/usecase/io/base_input.dart';
-import '../../base/usecase/io/base_output.dart';
 import '../../base/usecase/sync/base_sync_use_case.dart';
 
 part 'is_logged_in_use_case.freezed.dart';

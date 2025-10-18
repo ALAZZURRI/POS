@@ -22,11 +22,10 @@ class LoginBodyView extends BaseWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const SizedBox(height: 56),
             _buildHeader(),
             _buildTitleText(),
             const LoginForm(),
-            _buildDividerWithText(),
-            _buildFingerPrintIcon(navigator, auth),
           ],
         ),
       ),
@@ -40,48 +39,9 @@ class LoginBodyView extends BaseWidget {
     );
   }
 
-  Widget _buildDividerWithText() {
-    return Padding(
-      padding: EdgeInsets.all(Dimens.d8.responsive()),
-      child: Row(
-        children: [
-          const Expanded(
-            child: Divider(),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: Dimens.d8.responsive()),
-            child: Text(
-              S.current.login_with,
-              style: AppTextStyles.s14w700Primary(),
-            ),
-          ),
-          const Expanded(
-            child: Divider(),
-          ),
-        ],
-      ),
-    );
-  }
+ 
 
-  Widget _buildFingerPrintIcon(AppNavigator navigator, auth) {
-    return InkWell(
-      onTap: () async {
-        try {
-          await auth.authenticate(
-              localizedReason: 'Please authenticate to use aspire app');
-        } on PlatformException catch (e) {
-          navigator.showErrorSnackBar(e.message!);
-        }
-      },
-      child: Center(
-        child: Lottie.asset(
-          Assets.animation.animationFingerprint,
-          height: Dimens.d156.responsive(),
-          width: Dimens.d156.responsive(),
-        ),
-      ),
-    );
-  }
+
 }
 
 Widget _buildHeader() {

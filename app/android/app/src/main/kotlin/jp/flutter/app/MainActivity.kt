@@ -1,4 +1,4 @@
-package com.rahahleh.aspire
+package com.rahahleh.pos
 
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterFragmentActivity

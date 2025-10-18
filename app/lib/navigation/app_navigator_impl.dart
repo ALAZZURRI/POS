@@ -16,12 +16,6 @@ class AppNavigatorImpl extends AppNavigator with LogMixin {
     this._appRouteInfoMapper,
   );
 
-  final tabRoutes = [
-    const HomeRoute(),
-    const CommunitiesRoute(),
-    const LeaderboardRoute(),
-    const HubRoute(),
-  ];
 
   TabsRouter? tabsRouter;
 

@@ -1,7 +1,6 @@
 import 'package:initializer/initializer.dart';
 import 'package:shared/shared.dart';
 
-import '../app.dart';
 import '../di/di.dart' as di;
 
 class AppConfig extends ApplicationConfig {
@@ -20,6 +19,5 @@ class AppConfig extends ApplicationConfig {
         ? UiConstants.mobileOrientation
         : UiConstants.tabletOrientation);
     ViewUtils.setSystemUIOverlayStyle(UiConstants.systemUiOverlay);
-    // await LocalPushNotificationHelper.init();
   }
 }

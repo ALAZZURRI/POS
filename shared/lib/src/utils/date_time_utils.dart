@@ -79,27 +79,6 @@ class DateTimeUtils {
 
     return null;
   }
-
-  static DateTime? tryParse({
-    String? date,
-    String? format,
-    String locale = LocaleConstants.defaultLocale,
-  }) {
-    if (date == null) {
-      return null;
-    }
-
-    if (format == null) {
-      return DateTime.tryParse(date);
-    }
-
-    final DateFormat dateFormat = DateFormat(format, locale);
-    try {
-      return dateFormat.parse(date);
-    } catch (e) {
-      return null;
-    }
-  }
 }
 
 extension DateTimeExtensions on DateTime {

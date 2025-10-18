@@ -8,7 +8,7 @@ abstract class BaseFutureUseCase<Input extends BaseInput,
     Output extends BaseOutput> extends BaseUseCase<Input, Future<Output>> {
   const BaseFutureUseCase();
 
-  Future<Output> execute(Input input) async {
+  Future<Output> execute(Input input, bool isInitialLoad) async {
     try {
       if (LogConfig.enableLogUseCaseInput) {
         logD('FutureUseCase Input: $input');

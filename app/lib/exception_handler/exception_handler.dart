@@ -2,16 +2,12 @@ import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:shared/shared.dart';
 
-import '../app.dart';
-
 class ExceptionHandler {
   const ExceptionHandler({
     required this.navigator,
-    required this.listener,
   });
 
   final AppNavigator navigator;
-  final ExceptionHandlerListener listener;
 
   Future<void> handleException(
     AppExceptionWrapper appExceptionWrapper,
@@ -22,26 +18,6 @@ class ExceptionHandler {
 
     switch (appExceptionWrapper.appException.appExceptionType) {
       case AppExceptionType.remote:
-        final exception = appExceptionWrapper.appException as RemoteException;
-        switch (exception.kind) {
-          case RemoteExceptionKind.refreshTokenFailed:
-            _showErrorSnackBar(
-                message: message,
-                duration: DurationConstants.defaultErrorVisibleDuration);
-            break;
-          case RemoteExceptionKind.noInternet:
-          case RemoteExceptionKind.timeout:
-            _showErrorSnackBar(
-                message: S.current.internet_currently_unavailable);
-
-            break;
-          default:
-            _showErrorSnackBar(
-                message: message,
-                duration: DurationConstants.defaultErrorVisibleDuration);
-            break;
-        }
-        break;
       case AppExceptionType.parse:
         return _showErrorSnackBar(message: message);
       case AppExceptionType.remoteConfig:
@@ -74,6 +50,3 @@ class ExceptionHandler {
   }
 }
 
-abstract class ExceptionHandlerListener {
-  void onRefreshTokenFailed();
-}

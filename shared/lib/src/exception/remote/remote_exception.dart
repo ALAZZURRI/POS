@@ -60,7 +60,6 @@ enum RemoteExceptionKind {
   /// error occurs when passing JSON
   decodeError,
 
-  refreshTokenFailed,
   timeout,
   cancellation,
   unknown,

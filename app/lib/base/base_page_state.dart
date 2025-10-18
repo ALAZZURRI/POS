@@ -11,14 +11,13 @@ abstract class BasePageState<T extends StatefulWidget, B extends BaseBloc>
     extends BasePageStateDelegate<T, B> with LogMixin {}
 
 abstract class BasePageStateDelegate<T extends StatefulWidget,
-    B extends BaseBloc> extends State<T> implements ExceptionHandlerListener {
+    B extends BaseBloc> extends State<T>  {
   late final AppNavigator navigator = GetIt.instance.get<AppNavigator>();
   late final AppBloc appBloc = GetIt.instance.get<AppBloc>();
   late final ExceptionMessageMapper exceptionMessageMapper =
       const ExceptionMessageMapper();
   late final ExceptionHandler exceptionHandler = ExceptionHandler(
     navigator: navigator,
-    listener: this,
   );
 
   late final CommonBloc commonBloc = GetIt.instance.get<CommonBloc>()
@@ -126,10 +125,5 @@ abstract class BasePageStateDelegate<T extends StatefulWidget,
           onPositiveButtonPressed: onPositiveButtonPressed,
           onNeutralButtonPressed: onNeutralButtonPressed),
     );
-  }
-
-  @override
-  void onRefreshTokenFailed() {
-    commonBloc.add(const ForceLogoutButtonPressed());
   }
 }

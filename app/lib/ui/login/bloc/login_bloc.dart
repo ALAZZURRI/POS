@@ -59,8 +59,8 @@ class LoginBloc extends BaseBloc<LoginEvent, LoginState> {
     return runBlocCatching(
       action: () async {
         await _loginUseCase
-            .execute(LoginInput(email: state.email, password: state.password));
-        await navigator.popAndPush(const AppRouteInfo.main());
+            .execute(LoginInput(email: state.email, password: state.password),false);
+        await navigator.popAndPush(const AppRouteInfo.invoices());
       },
       handleError: true,
       doOnError: (e) async {

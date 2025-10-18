@@ -23,7 +23,7 @@ class OnboardBloc extends BaseBloc<OnboardEvent, OnboardState> {
     return runBlocCatching(
       action: () async {
         await _saveIsFirstLaunchAppUseCase
-            .execute(const SaveIsFirstLaunchAppInput(isFirstLaunchApp: false));
+            .execute(const SaveIsFirstLaunchAppInput(isFirstLaunchApp: false),false);
         emit(state.copyWith(isCompleted: true));
         await navigator.popAndPush(const AppRouteInfo.login());
       },

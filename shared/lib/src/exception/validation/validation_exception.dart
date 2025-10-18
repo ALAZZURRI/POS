@@ -15,15 +15,7 @@ enum ValidationExceptionKind {
   invalidEmail,
   emptyEmail,
   emptyPassword,
-  emptyCommentContent,
   invalidPassword,
-  invalidUserName,
   invalidPhoneNumber,
-  invalidDateTime,
   passwordsAreNotMatch,
-
-  emptyTitleCommunity,
-  emptyAboutCommunity,
-  emptyLogoImageCommunity,
-  emptyCoverImageCommunity,
 }

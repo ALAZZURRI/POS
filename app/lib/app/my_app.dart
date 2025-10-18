@@ -41,11 +41,6 @@ class MyApp extends StatelessWidget {
               colorScheme: AppColors.colorScheme,
             ),
             debugShowCheckedModeBanner: false,
-            localeResolutionCallback:
-                (Locale? locale, Iterable<Locale> supportedLocales) =>
-                    supportedLocales.contains(locale)
-                        ? locale
-                        : const Locale(LocaleConstants.defaultLocale),
             supportedLocales: S.delegate.supportedLocales,
             localizationsDelegates: const [
               S.delegate,

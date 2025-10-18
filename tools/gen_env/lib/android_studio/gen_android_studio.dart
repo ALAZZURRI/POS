@@ -3,6 +3,7 @@
 import 'dart:io';
 
 import 'package:xml/xml.dart';
+import 'package:collection/collection.dart';
 
 import '../common/index.dart';
 import 'conf_skeleton.dart';
@@ -59,34 +60,55 @@ class ConfigXmlWriter {
         .writeAsStringSync(writeConfig(mandatoryFile.readAsStringSync()));
   }
 
-  String writeConfig(String fileContent) {
-    final XmlDocument document = XmlDocument.parse(fileContent);
-    validateConfFile(document);
-    final runConfRootElement = document
-        .findAllElements('component')
-        .firstWhereOrNull(
-            (element) => element.getAttribute('name') == 'RunManager');
-    if (runConfRootElement == null) {
-      throw FormatException;
+String writeConfig(String fileContent) {
+  final XmlDocument document = XmlDocument.parse(fileContent);
+
+  // التأكد من وجود RunManager أو إنشاؤه
+  validateConfFile(document);
+
+  // دالة مساعدة للبحث عن أول عنصر يطابق الشرط أو null
+  XmlElement? firstWhereOrNull(
+      Iterable<XmlElement> elements, bool Function(XmlElement) test) {
+    for (final e in elements) {
+      if (test(e)) return e;
     }
-
-    flutterCommands.forEach((String command) {
-      flavorsList.forEach((element) {
-        addOrReplaceConf(
-            runConfRootElement,
-            createRunConf(
-                config: command,
-                flavor: element.name,
-                dartDefines: allDartDefinesByEnv[element.flavorEnum]));
-      });
-    });
-
-    makefileCommands.forEach((String command) {
-      addOrReplaceConf(runConfRootElement, createMakeConf(target: command));
-    });
-
-    return document.toXmlString(pretty: true, indent: '\t');
+    return null;
   }
+
+  final XmlElement? runConfRootElement = firstWhereOrNull(
+    document.findAllElements('component').cast<XmlElement>(),
+    (element) => element.getAttribute('name') == 'RunManager',
+  );
+
+  if (runConfRootElement == null) {
+    throw FormatException('RunManager component not found in XML.');
+  }
+
+  // إنشاء تكوينات Flutter
+  for (final command in flutterCommands) {
+    for (final element in flavorsList) {
+      addOrReplaceConf(
+        runConfRootElement,
+        createRunConf(
+          config: command,
+          flavor: element.name,
+          dartDefines: allDartDefinesByEnv[element.flavorEnum],
+        ),
+      );
+    }
+  }
+
+  // إنشاء تكوينات Makefile
+  for (final command in makefileCommands) {
+    addOrReplaceConf(
+      runConfRootElement,
+      createMakeConf(target: command),
+    );
+  }
+
+  return document.toXmlString(pretty: true, indent: '\t');
+}
+
 
   void validateConfFile(XmlDocument document) {
     XmlElement? runConfRootElement = document

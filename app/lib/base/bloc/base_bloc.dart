@@ -48,13 +48,7 @@ abstract class BaseBlocDelegate<E extends BaseBlocEvent,
     return appExceptionWrapper.exceptionCompleter?.future;
   }
 
-  void showLoading() {
-    commonBloc.add(const LoadingVisibilityEmitted(isLoading: true));
-  }
 
-  void hideLoading() {
-    commonBloc.add(const LoadingVisibilityEmitted(isLoading: false));
-  }
 
   Future<void> runBlocCatching({
     required Future<void> Function() action,
@@ -74,20 +68,9 @@ abstract class BaseBlocDelegate<E extends BaseBlocEvent,
     Completer<void>? recursion;
     try {
       await doOnSubscribe?.call();
-      if (handleLoading) {
-        showLoading();
-      }
-
       await action.call();
-
-      if (handleLoading) {
-        hideLoading();
-      }
       await doOnSuccessOrError?.call();
     } on AppException catch (e) {
-      if (handleLoading) {
-        hideLoading();
-      }
       await doOnSuccessOrError?.call();
       await doOnError?.call(e);
 
@@ -136,6 +119,6 @@ abstract class BaseBlocDelegate<E extends BaseBlocEvent,
 
   bool _forceHandleError(AppException appException) {
     return appException is RemoteException &&
-        appException.kind == RemoteExceptionKind.refreshTokenFailed;
+        appException.kind == RemoteExceptionKind.serverUndefined;
   }
 }

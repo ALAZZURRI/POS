@@ -16,19 +16,6 @@ class IsLoggedInStatusChanged extends AppEvent with _$IsLoggedInStatusChanged {
   }) = _IsLoggedInStatusChanged;
 }
 
-@freezed
-class AppThemeChanged extends AppEvent with _$AppThemeChanged {
-  const factory AppThemeChanged({
-    required bool isDarkTheme,
-  }) = _AppThemeChanged;
-}
-
-@freezed
-class AppLanguageChanged extends AppEvent with _$AppLanguageChanged {
-  const factory AppLanguageChanged({
-    required LanguageCode languageCode,
-  }) = _AppLanguageChanged;
-}
 
 @freezed
 class AppInitiated extends AppEvent with _$AppInitiated {

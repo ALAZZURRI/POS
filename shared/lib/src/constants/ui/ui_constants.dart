@@ -8,7 +8,7 @@ class UiConstants {
   static const shimmerItemCount = 20;
 
   /// material app
-  static const materialAppTitle = 'Aspire App';
+  static const materialAppTitle = 'POS';
 // ignore: avoid_hard_coded_colors
   static const taskMenuMaterialAppColor = Color.fromARGB(255, 153, 154, 251);
 

@@ -18,7 +18,7 @@ class DeleteDialog extends StatelessWidget {
         const SizedBox(
             height: 10.0), // Add some space between Lottie animation and title
         Text(
-          S.current.delete_community_title,
+          S.current.delete_invoice_title,
           style: const TextStyle(
             fontSize: 24.0,
             fontWeight: FontWeight.bold,
@@ -28,7 +28,7 @@ class DeleteDialog extends StatelessWidget {
             height: 10.0), // Add some space between title and description
         Center(
           child: Text(
-            S.current.delete_community_desc,
+            S.current.delete_invoice_desc,
             style: const TextStyle(
               fontSize: 16.0,
             ),

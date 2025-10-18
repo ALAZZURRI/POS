@@ -8,13 +8,7 @@ abstract class AppNavigator {
 
   bool get canPopSelfOrChildren;
 
-  int get currentBottomTab;
-
   String getCurrentRouteName({bool useRootNavigator = false});
-
-  void popUntilRootOfCurrentBottomTab();
-
-  void navigateToBottomTab(int index, {bool notify = true});
 
   Future<T?> push<T extends Object?>(AppRouteInfo appRouteInfo);
 

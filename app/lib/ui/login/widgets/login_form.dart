@@ -35,7 +35,6 @@ class _LoginFormState extends BasePageState<LoginForm, LoginBloc> {
               _buildPasswordTextFormField(),
               CustomSpace(
                   type: SpaceType.vertical, spaceValue: Dimens.d8.responsive()),
-              _buildForgetPasswordLabel(),
               CustomSpace(
                   type: SpaceType.vertical,
                   spaceValue: Dimens.d24.responsive()),
@@ -76,13 +75,6 @@ class _LoginFormState extends BasePageState<LoginForm, LoginBloc> {
             maxLines: 1),
       );
 
-  Widget _buildForgetPasswordLabel() => InkWell(
-        onTap: () {
-          navigator.push(const AppRouteInfo.forgetPassword());
-        },
-        child: Text(S.current.forgot_password,
-            style: AppTextStyles.s14w700Primary()),
-      );
 
   Widget _buildLoginButton(BuildContext context) => FilledButton(
         style: ElevatedButton.styleFrom(

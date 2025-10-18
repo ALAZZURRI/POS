@@ -12,7 +12,6 @@ void main() => runZonedGuarded(_runMyApp, _reportError);
 
 Future<void> _runMyApp() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // await Firebase.initializeApp();
   HttpOverrides.global = MyHttpOverrides();
 
   await AppInitializer(AppConfig.getInstance()).init();
@@ -21,6 +20,4 @@ Future<void> _runMyApp() async {
 
 void _reportError(Object error, StackTrace stackTrace) {
   Log.e(error, stackTrace: stackTrace, name: 'Uncaught exception');
-
-  // report by Firebase Crashlytics here
 }
